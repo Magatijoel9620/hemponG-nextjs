@@ -11,3 +11,9 @@ yarn-error.log*
 tsconfig.tsbuildinfo
 .env.local
 /docs/
+
+# documentation
+docs/.vuepress/dist
+docs/
+docs/.md
+/docs
