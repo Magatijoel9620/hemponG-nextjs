@@ -12,6 +12,7 @@ import ProjectEnquiryCTA from "@/components/ProjectEnquiryCTA";
 import ProjectEnquiryModal from "@/components/ProjectEnquiryModal";
 import BackToTop from "@/components/BackToTop";
 import MarketingPageAnalytics from "@/components/MarketingPageAnalytics";
+import { StickyScrollStack, type ScrollStackItem } from "@/components/custom/blocks/motion/StickyScrollStackBlock";
 
 const services = [
   [
@@ -145,15 +146,11 @@ const projects = [
   },
 ];
 const process = [
-  ["01", "Discover", "Understand the business, users and the real problem."],
-  ["02", "Shape", "Turn the problem into a focused product direction."],
-  ["03", "Build", "Design, engineer and test the experience together."],
-  ["04", "Launch", "Ship cleanly, measure what matters and hand over clearly."],
-  [
-    "05",
-    "Evolve",
-    "Keep improving as the business, users and opportunities change.",
-  ],
+  ["Discover", "Understand the business, users and the real problem."],
+  ["Shape", "Turn the problem into a focused product direction."],
+  ["Build", "Design, engineer and test the experience together."],
+  ["Launch", "Ship cleanly, measure what matters and hand over clearly."],
+  ["Evolve", "Keep improving as the business, users and opportunities change."],
 ];
 
 const plans = [
@@ -276,6 +273,7 @@ function SocialIcon({ label }: { label: string }) {
 
 function Nav() {
   const [activeSection, setActiveSection] = useState("home");
+  const [navHidden, setNavHidden] = useState(false);
 
   useEffect(() => {
     const sectionIds = [
@@ -307,15 +305,35 @@ function Nav() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastY;
+        if (currentY < 64) setNavHidden(false);
+        else if (delta > 7 && currentY > 120) setNavHidden(true);
+        else if (delta < -7) setNavHidden(false);
+        lastY = currentY;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const sectionLink = (label: string, href: string) => (
     <a
       key={label}
       href={href}
       aria-current={activeSection === href.slice(1) ? "location" : undefined}
-      className={`nav-link rounded-full px-3 py-2 text-[16.5px] font-medium transition hover:bg-white/[.055] hover:text-white ${
+      className={`nav-link rounded-full px-3 py-2 text-[17.5px] font-medium transition hover:bg-transparent hover:text-white ${
         activeSection === href.slice(1)
-          ? "bg-white/[.07] text-[var(--accent)]"
-          : "text-white/85"
+          ? "text-[var(--accent)]"
+          : "text-white/95"
       }`}
     >
       {label}
@@ -333,8 +351,8 @@ function Nav() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8">
-      <div className="nav-shell mx-auto max-w-[1440px] rounded-[24px] border border-white/[.1] bg-[#080b10]/90 px-2 py-2 shadow-2xl shadow-black/25 backdrop-blur-2xl sm:rounded-full sm:px-4">
+    <header className={`nav-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8 ${navHidden ? "is-hidden" : "is-visible"}`}>
+      <div className="nav-shell mx-auto max-w-[1440px]">
         <div className="flex items-center justify-between gap-2 sm:gap-3">
           <a href="#top" className="group flex min-w-0 items-center gap-2 sm:gap-2.5">
             <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full border border-white/[.12] bg-white/[.035]">
@@ -358,7 +376,7 @@ function Nav() {
             {sectionLink("Work", "#work")}
 
             <details className="nav-dropdown group relative">
-              <summary className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[16.5px] font-medium text-white/85 hover:bg-white/[.055] hover:text-white">
+              <summary className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white">
                 Services{" "}
                 <span className="text-[13.5px] transition group-open:rotate-180">
                   ⌄
@@ -380,35 +398,35 @@ function Nav() {
 
             <Link
               href="/products"
-              className="nav-link rounded-full px-3 py-2 text-[16.5px] font-medium text-white/85 hover:bg-white/[.055] hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Products
             </Link>
 
             <Link
               href="/case-studies"
-              className="nav-link rounded-full px-3 py-2 text-[16.5px] font-medium text-white/85 hover:bg-white/[.055] hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Case studies
             </Link>
 
             <Link
               href="/industries"
-              className="nav-link rounded-full px-3 py-2 text-[16.5px] font-medium text-white/85 hover:bg-white/[.055] hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Industries
             </Link>
 
             <a
               href="#process"
-              className="nav-link rounded-full px-3 py-2 text-[16.5px] font-medium text-white/85 hover:bg-white/[.055] hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Process
             </a>
 
             <a
               href="/insights"
-              className="nav-link rounded-full px-3 py-2 text-[16.5px] font-medium text-white/85 hover:bg-white/[.055] hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Insights
             </a>
@@ -874,9 +892,17 @@ function Services() {
             </Link>
           </div>
           <div>
-            <div className="grid gap-px overflow-hidden rounded-[28px] border border-white/[.08] bg-white/[.08] sm:grid-cols-2">
+            <div className="service-bento-grid magic-bento-grid">
               {services.map(([title, desc, tech], i) => {
                 const isActive = activeService === title;
+                const visuals = [
+                  { image: "/assets/portfolio/kanyi-j-app.png", alt: "Professional website interface" },
+                  { image: "/assets/LL_landscape.jpg", alt: "Property operations dashboard" },
+                  { image: "/assets/ie_landscape.jpg", alt: "Mobile invoicing product interface" },
+                  { image: "/assets/portfolio/google-sheets-automation.png", alt: "Connected workflow automation" },
+                  { image: "/assets/finai_landscape.png", alt: "AI-powered business finance interface" },
+                  { image: "/assets/devpilot_landscape.png", alt: "Digital product interface" },
+                ];
                 return (
                   <motion.button
                     type="button"
@@ -885,29 +911,39 @@ function Services() {
                     onClick={() => {
                       setActiveService(title);
                       trackService(title, "service_explorer");
+                      document.getElementById("service-explorer")?.scrollIntoView({
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                        block: "center",
+                      });
                     }}
                     initial={{ opacity: 0, y: 22 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.18 }}
                     transition={{ duration: 0.6, delay: i * 0.07 }}
-                    className={`magnetic-card group relative min-h-[210px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--accent)] ${isActive ? "bg-[#131b23]" : "bg-[#0b0f15] hover:bg-[#10161e]"} p-6 sm:p-8`}
+                    className={`service-bento-card magic-bento-card group relative ${isActive ? "is-active" : ""}`}
                   >
-                    <div className="flex items-center justify-end">
-                      <span className="mono text-[9px] uppercase tracking-[.18em] text-[var(--accent)] opacity-75">
-                        {tech}
+                    <Image
+                      src={visuals[i].image}
+                      alt={visuals[i].alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
+                      className="service-bento-image"
+                    />
+                    <span className="service-bento-scrim" aria-hidden="true" />
+                    <span className="service-bento-content">
+                      <span className="flex items-center justify-between gap-3">
+                        <span className="mono text-[10px] uppercase tracking-[.18em] text-[var(--accent)]">{tech}</span>
+                        <span className="service-bento-signal" aria-hidden="true"><span /></span>
                       </span>
-                    </div>
-                    <div className="mt-10">
-                      <h3 className="display text-2xl tracking-[-.045em]">
-                        {title}
-                      </h3>
-                      <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--accent)] transition-all group-hover:gap-3">
-                        {isActive ? "Selected ✓" : "Explore ↗"}
+                      <span className="mt-auto block">
+                        <span className="display block text-2xl tracking-[-.045em] sm:text-3xl">{title}</span>
+                        <span className="mt-2 block max-w-md text-sm leading-6 text-white/95">{desc}</span>
+                        <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--accent)] transition-all group-hover:gap-3">
+                          {isActive ? "Selected ✓" : "Explore ↗"}
+                        </span>
                       </span>
-                      <p className="mt-3 max-w-sm text-sm leading-6 text-white/48">
-                        {desc}
-                      </p>
-                    </div>
+                    </span>
+                    <span className="service-bento-outline" aria-hidden="true" />
                   </motion.button>
                 );
               })}
@@ -918,7 +954,8 @@ function Services() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="mt-4 rounded-[28px] border border-[var(--accent)]/20 bg-[#0c1218] p-6 sm:p-8"
+              id="service-explorer"
+              className="mt-4 scroll-mt-28 rounded-[28px] border border-[var(--accent)]/20 bg-[#0c1218] p-6 sm:p-8"
               aria-live="polite"
             >
               <div className="mono text-[9px] uppercase tracking-[.22em] text-[var(--accent)]">
@@ -1007,7 +1044,7 @@ function Services() {
                         key={value}
                         aria-pressed={businessNeed === value}
                         onClick={() => setBusinessNeed(value)}
-                        className={`flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${businessNeed === value ? "border-[var(--accent)]/55 bg-[var(--accent)]/[.08] text-white" : "border-white/[.08] bg-black/10 text-white/55 hover:border-white/20 hover:text-white/85"}`}
+                        className={`flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${businessNeed === value ? "border-[var(--accent)]/55 bg-[var(--accent)]/[.08] text-white" : "border-white/[.08] bg-black/10 text-white/55 hover:border-white/20 hover:text-white/95"}`}
                       >
                         <span>{label}</span>
                         <span
@@ -1333,23 +1370,25 @@ function Process() {
             the finished product close to the people using it.
           </p>
         </div>
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:mt-16 2xl:grid-cols-5">
-          {process.map(([n, t, d], i) => (
-            <motion.div
-              key={n}
-              initial={{ opacity: 0, x: 25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: i * 0.08 }}
-              className="magnetic-card flex h-full flex-col rounded-[26px] border border-white/[.08] bg-white/[.025] p-5 sm:p-7"
+        <div className="process-waterfall mt-12 sm:mt-16" aria-label="Our process">
+          <div className="process-waterfall-track" aria-hidden="true"><span /></div>
+          {process.map(([title, description], index) => (
+            <motion.article
+              key={title}
+              initial={{ opacity: 0, y: 34 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
+              className="process-waterfall-step"
             >
-              <span className="mono text-[10px] text-[var(--accent)]">{n}</span>
-              <h3 className="display mt-8 text-2xl sm:mt-10 2xl:mt-14">{t}</h3>
-              <p className="mt-3 text-sm leading-6 text-white/40">{d}</p>
-              <div className="mt-8 h-px w-full bg-white/[.08]">
-                <div className="pulse-line h-px w-1/2 origin-left bg-[var(--accent)]" />
+              <span className="process-waterfall-node" aria-hidden="true"><span /></span>
+              <div className="process-waterfall-card">
+                <span className="mono text-[10px] uppercase tracking-[.2em] text-[var(--accent)]">The approach</span>
+                <h3 className="display mt-5 text-2xl sm:text-3xl">{title}</h3>
+                <p className="mt-3 max-w-xs text-sm leading-6 text-white/55">{description}</p>
+                <div className="process-waterfall-underline mt-7 h-px w-full overflow-hidden bg-white/[.1]"><span className="pulse-line block h-full origin-left bg-[var(--accent)]" /></div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -1364,27 +1403,31 @@ function About() {
       className="relative py-24 sm:py-28 md:py-40 section-grid-bg"
     >
       <div className="section-shell">
-        <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-          <div>
+        <div className="about-bento-grid magic-bento-grid">
+          <div className="about-bento-intro">
             <SectionLabel>About Hempon</SectionLabel>
             <h2 className="display mt-6 text-5xl leading-[.92] sm:text-6xl md:text-7xl">
               Technology should{" "}
               <span className="text-white/25">fit the business.</span>
             </h2>
+            <p className="mt-7 max-w-md text-sm leading-7 text-white/48 md:text-base">
+              Practical digital work, shaped around the people, processes and
+              decisions that keep an organisation moving.
+            </p>
           </div>
-          <div>
-            <p className="max-w-3xl text-xl leading-[1.35] text-white/72 sm:text-2xl md:text-3xl">
+          <div className="about-bento-story">
+            <p className="max-w-3xl text-xl leading-[1.35] text-white/80 sm:text-2xl md:text-3xl">
               We help businesses and organizations turn ideas into modern
-              websites, applications automation tools, and digital systems that
+              websites, applications, automation tools, and digital systems that
               solve real operational problems.
             </p>
-            <p className="mt-7 max-w-2xl text-sm leading-7 text-white/48 md:text-base">
+            <p className="mt-7 max-w-2xl text-sm leading-7 text-white/55 md:text-base">
               We bring design, engineering and practical business understanding
               together to create digital experiences that are useful in the real
               world — from a clear first website to software shaped around the
               way an organisation operates.
             </p>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/40 md:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45 md:text-base">
               We start by understanding the challenge, agree on a sensible
               direction, and build with room for the solution to evolve as your
               needs change.
@@ -1398,21 +1441,19 @@ function About() {
               Explore Hempon Portfolio — selected work & digital products{" "}
               <span aria-hidden="true">↗</span>
             </a>
-            <div className="mt-9 flex flex-wrap gap-2">
-              {[
-                "Business first",
-                "Built to evolve",
-                "Clear communication",
-                "Modern technology",
-              ].map((x) => (
-                <span
-                  key={x}
-                  className="rounded-full border border-white/[.09] px-3.5 py-2 text-[11px] text-white/48"
-                >
-                  {x}
-                </span>
-              ))}
-            </div>
+          </div>
+          <div className="about-bento-principles">
+            {[
+              ["Business first", "Start with the real operational need."],
+              ["Built to evolve", "Leave room for the next stage of growth."],
+              ["Clear communication", "Keep decisions and delivery understandable."],
+              ["Modern technology", "Choose tools that serve the outcome."],
+            ].map(([title, description]) => (
+              <div key={title} className="about-bento-principle">
+                <span className="mono text-[10px] uppercase tracking-[.18em] text-[var(--accent)]">{title}</span>
+                <p className="mt-3 text-sm leading-6 text-white/55">{description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -1481,76 +1522,52 @@ const testimonials = [
 ];
 
 function Testimonials() {
+  const items: ScrollStackItem[] = testimonials.map((testimonial, index) => ({
+    id: `${testimonial.organization}-${testimonial.name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: testimonial.name,
+    badge: testimonial.organization,
+    contentType: "custom",
+    description: testimonial.quote,
+    icon: <span aria-hidden="true" className="testimonial-quote-mark">“</span>,
+    customContent: (
+      <div className="testimonial-stack-content">
+        <blockquote>“{testimonial.quote}”</blockquote>
+        <div className="testimonial-stack-attribution">
+          <div>
+            <p className="testimonial-stack-name">{testimonial.name}</p>
+            {testimonial.website ? (
+              <a href={testimonial.website} target="_blank" rel="noreferrer" className="testimonial-stack-org">
+                {testimonial.organization} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <p className="testimonial-stack-org">{testimonial.organization}</p>
+            )}
+          </div>
+          <span className="testimonial-stack-project">{testimonial.project}</span>
+        </div>
+      </div>
+    ),
+    accent: index % 2 === 0 ? "lime" : "neutral",
+  }));
+
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-y border-white/[.07] py-24 sm:py-28 md:py-36 section-grid-bg"
+      className="relative overflow-x-clip border-y border-white/[.07] py-20 sm:py-24 md:py-28 section-grid-bg"
     >
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:items-start">
-          <div className="lg:sticky lg:top-28">
-            <SectionLabel>Client words</SectionLabel>
-            <h2 className="display mt-6 text-5xl leading-[.94] sm:text-6xl md:text-7xl">
-              Built with people.
-              <br />
-              <span className="text-white/25">Not just for them.</span>
-            </h2>
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/42 md:text-base">
-              A few words from people and organisations we have had the chance
-              to build with — across websites, design and practical digital
-              systems.
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {testimonials.map((testimonial, i) => (
-              <motion.article
-                key={`${testimonial.organization}-${testimonial.name}`}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.65, delay: i * 0.045 }}
-                className="magnetic-card group flex min-h-[300px] flex-col rounded-[26px] border border-white/[.08] bg-white/[.025] p-6 transition-colors hover:border-white/[.16] hover:bg-white/[.04] sm:p-7"
-              >
-                <div className="flex items-center justify-end">
-                  <span className="text-2xl leading-none text-white/15 transition group-hover:text-white/25">
-                    “
-                  </span>
-                </div>
-                <blockquote className="mt-7 text-[15px] leading-7 text-white/62">
-                  “{testimonial.quote}”
-                </blockquote>
-                <div className="mt-auto pt-8">
-                  <div className="h-px w-full bg-white/[.08]" />
-                  <div className="mt-5 flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-semibold text-white/78">
-                        {testimonial.name}
-                      </p>
-                      {testimonial.website ? (
-                        <a
-                          href={testimonial.website}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-1 inline-block text-xs leading-5 text-white/38 transition hover:text-white/75"
-                        >
-                          {testimonial.organization} ↗
-                        </a>
-                      ) : (
-                        <p className="mt-1 text-xs leading-5 text-white/38">
-                          {testimonial.organization}
-                        </p>
-                      )}
-                    </div>
-                    <span className="max-w-[130px] text-right text-[9px] uppercase leading-4 tracking-[.16em] text-white/25">
-                      {testimonial.project}
-                    </span>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
+        <StickyScrollStack
+          items={items}
+          enableGlow={false}
+          scaleStep={0.035}
+          stackOffsetStep={15}
+          headerContentType="text-button"
+          headerTitle="Built with people. Not just for them."
+          headerSubtitle="A few words from people and organisations we have had the chance to build with — across websites, design and practical digital systems."
+          headerButtonText="Start a conversation"
+          headerButtonHref="#contact"
+          className="testimonial-scroll-stack"
+        />
       </div>
     </section>
   );
@@ -1560,98 +1577,99 @@ function Pricing() {
   return (
     <section
       id="pricing"
-      className="border-y border-white/[.07] bg-[#090c11] py-24 sm:py-28 md:py-36 section-grid-bg"
+      className="pricing-section border-y border-white/[.07] bg-[#090c11] py-24 sm:py-28 md:py-36 section-grid-bg"
     >
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:items-start">
-          <div className="lg:sticky lg:top-28">
+        <div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionLabel>Starting points</SectionLabel>
             <h2 className="display mt-6 text-5xl leading-[.94] sm:text-6xl md:text-7xl">
               Choose a <span className="text-white/25">direction.</span>
             </h2>
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/42 md:text-base">
+            <p className="mt-7 max-w-md text-sm leading-7 text-white/55 md:text-base">
               Clear starting points for common projects. Custom software and
               larger systems are scoped around the actual problem.
             </p>
-            <p className="mt-5 max-w-md text-xs leading-6 text-white/32">
+            <p className="mt-5 max-w-md text-xs leading-6 text-white/42">
               Prices shown are starting points. The final quotation depends on
               the agreed scope, content, features and integrations.
             </p>
             <a
               href="#contact"
-              className="mt-8 inline-flex text-sm font-semibold text-white/72 underline decoration-white/20 underline-offset-8 transition hover:text-white"
+              className="text-link-underline mt-8 inline-flex text-sm font-semibold text-[var(--accent)] transition hover:text-white"
             >
-              Let&apos;s scope something different ↗
+              Let&apos;s scope something different <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="grid gap-3">
-            {plans.map((p) => (
-              <motion.div
-                key={p.name}
-                className="magnetic-card group grid gap-6 rounded-[26px] border border-white/[.08] bg-white/[.025] p-6 transition hover:border-white/20 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7"
-              >
-                <div>
-                  <h3 className="display mt-3 text-2xl sm:text-3xl">
-                    {p.name}
-                  </h3>
-                  <p className="mt-2 max-w-lg text-sm leading-6 text-white/40">
-                    {p.desc}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-white/[.08] px-2.5 py-1 text-[9px] text-white/35"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-4 sm:min-w-44 sm:flex-col sm:items-end sm:text-right">
-                  <div className="text-sm font-semibold text-white/72">
-                    {p.price}
-                  </div>
-                  <a
-                    href={`https://wa.me/254738219953?text=${encodeURIComponent(p.whatsappMessage)}`}
-                    onClick={() => {
-                      if (!posthog.__loaded) return;
 
-                      posthog.capture("pricing_plan_inquiry_started", {
-                        plan: p.name,
-                      });
-                      posthog.logger.info("pricing plan inquiry started", {
-                        interaction: "pricing_whatsapp_cta",
-                        plan: p.name,
-                      });
-                    }}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="size-4"
-                    >
-                      <path
-                        d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.4A8.4 8.4 0 1 1 20 11.5Z"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.8"
-                      />
-                      <path
-                        d="M8.5 8.5c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.8 1.1 1.4 2 1.8.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.2.3.4 0 .3-.2 1-.7 1.3-.5.4-1 .5-1.6.3-.6-.2-1.4-.5-2.4-1.4-1.2-1-2-2.2-2.2-2.8-.3-.7-.1-1.5.1-1.9Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                    Chat on WhatsApp
-                  </a>
-                </div>
-              </motion.div>
-            ))}
+          <div className="pricing-bento-grid" aria-label="Project starting points">
+            {plans.map((p, index) => {
+              const featured = p.name === "Business Website";
+              const layoutClass = {
+                "Starter Website": "pricing-bento-card--starter",
+                "Business Website": "pricing-bento-card--business",
+                "Online Store": "pricing-bento-card--store",
+                "Custom Solution": "pricing-bento-card--custom",
+              }[p.name];
+
+              return (
+                <motion.article
+                  key={p.name}
+                  className={`pricing-bento-card ${layoutClass} ${featured ? "pricing-bento-card--featured" : ""}`}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.16 }}
+                  transition={{ duration: 0.48, delay: index * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
+                  whileHover={{ y: -5, transition: { duration: 0.22 } }}
+                >
+                  <div className="pricing-bento-card__topline">
+                    <span className="pricing-bento-card__eyebrow">
+                      {featured ? "For growing businesses" : p.name === "Starter Website" ? "A clear first presence" : p.name === "Online Store" ? "Sell online" : "Built around your workflow"}
+                    </span>
+                    <span className="pricing-bento-card__arrow" aria-hidden="true">↗</span>
+                  </div>
+
+                  <div className="pricing-bento-card__body">
+                    <div className="min-w-0">
+                      <h3 className="display pricing-bento-card__title">{p.name}</h3>
+                      <p className="pricing-bento-card__description">{p.desc}</p>
+                      <ul className="pricing-bento-card__tags" aria-label={`${p.name} highlights`}>
+                        {p.tags.map((tag) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pricing-bento-card__action">
+                      <p className="pricing-bento-card__price">{p.price}</p>
+                      <a
+                        href={`https://wa.me/254738219953?text=${encodeURIComponent(p.whatsappMessage)}`}
+                        onClick={() => {
+                          if (!posthog.__loaded) return;
+
+                          posthog.capture("pricing_plan_inquiry_started", {
+                            plan: p.name,
+                          });
+                          posthog.logger.info("pricing plan inquiry started", {
+                            interaction: "pricing_whatsapp_cta",
+                            plan: p.name,
+                          });
+                        }}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="pricing-bento-card__cta"
+                      >
+                        <span>Chat on WhatsApp</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4">
+                          <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.4A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+                          <path d="M8.5 8.5c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.4c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.8 1.1 1.4 2 1.8.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.2.3.4 0 .3-.2 1-.7 1.3-.5.4-1 .5-1.6.3-.6-.2-1.4-.5-2.4-1.4-1.2-1-2-2.2-2.2-2.8-.3-.7-.1-1.5.1-1.9Z" fill="currentColor" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -2121,7 +2139,7 @@ function Footer() {
 
             <a
               href="mailto:hempongroup@gmail.com"
-              className="text-link-underline mt-5 block w-fit text-sm font-semibold text-white/85"
+              className="text-link-underline mt-5 block w-fit text-sm font-semibold text-white/95"
             >
               hempongroup@gmail.com
             </a>
@@ -2218,7 +2236,7 @@ function Footer() {
               ))}
             </div>
             <div className="mt-8 w-full border-t border-white/[.09] pt-5 text-center lg:text-left">
-              <div className="text-xs font-bold uppercase tracking-[.18em] text-white/85">
+              <div className="text-xs font-bold uppercase tracking-[.18em] text-white/95">
                 Based in
               </div>
               <p className="mt-3 text-sm leading-6 text-white/55">
@@ -2390,7 +2408,7 @@ export default function Home() {
       <Reveal>
         <Process />
       </Reveal>
-      <Reveal>
+      <Reveal distance={34}>
         <About />
       </Reveal>
       <Reveal>

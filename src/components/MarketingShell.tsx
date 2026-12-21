@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import BackToTop from "@/components/BackToTop";
 import MarketingPageAnalytics from "@/components/MarketingPageAnalytics";
@@ -14,37 +16,59 @@ const serviceLinks = [
 ] as const;
 
 export default function MarketingShell({ children }: { children: ReactNode }) {
+  const [navHidden, setNavHidden] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastY;
+        if (currentY < 64) setNavHidden(false);
+        else if (delta > 7 && currentY > 120) setNavHidden(true);
+        else if (delta < -7) setNavHidden(false);
+        lastY = currentY;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div id="top" className="noise min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
       <MarketingPageAnalytics />
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8">
-        <div className="nav-shell mx-auto flex max-w-[1440px] items-center justify-between gap-3 rounded-[24px] border border-white/[.1] bg-[#080b10]/90 px-3 py-2 shadow-2xl shadow-black/25 backdrop-blur-2xl sm:rounded-full sm:px-5">
+      <header className={`nav-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8 ${navHidden ? "is-hidden" : "is-visible"}`}>
+        <div className="nav-shell mx-auto flex max-w-[1440px] items-center justify-between gap-3">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full border border-white/[.12] bg-white/[.035]">
               <Image src="/assets/logo/logo_round.png" alt="Hempon Group" width={36} height={36} className="h-full w-full object-cover" />
             </span>
-            <span className="truncate text-[10px] font-bold tracking-[.12em] sm:text-xs sm:tracking-[.18em]">HEMPON GROUP</span>
+            <span className="truncate text-[11px] font-bold tracking-[.12em] sm:text-[13px] sm:tracking-[.18em]">HEMPON GROUP</span>
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
             <details className="nav-dropdown group relative">
-              <summary className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-xs text-white/65 transition hover:bg-white/[.06] hover:text-white">
+              <summary className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">
                 Services <span className="text-[9px] transition group-open:rotate-180">⌄</span>
               </summary>
               <div className="absolute left-0 top-full z-[80] mt-3 w-64 rounded-2xl border border-white/[.12] bg-[#0a0e14]/[.98] p-2 shadow-2xl shadow-black/40 backdrop-blur-2xl">
                 <Link href="/services" className="arrow-push block rounded-xl px-3 py-2.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-white/[.05]">Explore all services <span aria-hidden="true">↗</span></Link>
                 <div className="my-1 border-t border-white/[.08]" />
-                {serviceLinks.map(([label, href]) => <Link key={href} href={href} className="block rounded-xl px-3 py-2.5 text-xs text-white/65 transition hover:bg-white/[.06] hover:text-white">{label}</Link>)}
+                {serviceLinks.map(([label, href]) => <Link key={href} href={href} className="block rounded-xl px-3 py-2.5 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">{label}</Link>)}
               </div>
             </details>
-            <Link href="/products" className="nav-link rounded-full px-3 py-2 text-xs text-white/65 transition hover:bg-white/[.06] hover:text-white">Products</Link>
-            <Link href="/case-studies" className="nav-link rounded-full px-3 py-2 text-xs text-white/65 transition hover:bg-white/[.06] hover:text-white">Work</Link>
-            <Link href="/industries" className="nav-link rounded-full px-3 py-2 text-xs text-white/65 transition hover:bg-white/[.06] hover:text-white">Industries</Link>
-            <Link href="/insights" className="nav-link rounded-full px-3 py-2 text-xs text-white/65 transition hover:bg-white/[.06] hover:text-white">Insights</Link>
+            <Link href="/products" className="nav-link rounded-full px-3 py-2 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">Products</Link>
+            <Link href="/case-studies" className="nav-link rounded-full px-3 py-2 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">Work</Link>
+            <Link href="/industries" className="nav-link rounded-full px-3 py-2 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">Industries</Link>
+            <Link href="/insights" className="nav-link rounded-full px-3 py-2 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">Insights</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Link href="/#contact" className="quiet-cta arrow-push rounded-full px-3.5 py-2.5 text-[11px] font-bold sm:px-4">Let’s talk <span aria-hidden="true">↗</span></Link>
+            <Link href="/#contact" className="quiet-cta arrow-push rounded-full px-3.5 py-2.5 text-xs font-bold sm:px-4 sm:text-[13px]">Let’s talk <span aria-hidden="true">↗</span></Link>
             <details className="nav-mobile group relative lg:hidden">
               <summary aria-label="Open navigation menu" className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/[.12] bg-white/[.04] text-white/75 [&::-webkit-details-marker]:hidden">
                 <span className="text-lg leading-none">☰</span>

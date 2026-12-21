@@ -36,7 +36,7 @@ export default function ProductsPage() {
             Productivity
           </span>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 route-bento-grid magic-bento-grid grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {products.map((p) => (
             <article key={p.slug} className="route-card">
               <Link href={`/products/${p.slug}`} className="group block">

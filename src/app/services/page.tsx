@@ -25,7 +25,7 @@ export default function ServicesPage() {
           their digital presence, operations and products. Each service page
           explains where it fits and what a project can involve.
         </p>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 route-bento-grid magic-bento-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {services.map((s) => (
             <Link
               key={s.slug}

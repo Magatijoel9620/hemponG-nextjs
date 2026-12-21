@@ -65,7 +65,7 @@ export default async function ServiceDetail({ params }: Props) {
             <p className="mt-4 text-sm leading-7 text-white/68">{s.fit}</p>
           </aside>
         </div>
-        <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2">
+        <div className="mt-16 route-bento-grid magic-bento-grid grid gap-4 md:mt-24 md:grid-cols-2">
           <div className="route-panel rounded-[26px] p-6 sm:p-8">
             <p className="route-kicker">What this should improve</p>
             <h2 className="display mt-3 text-3xl">Useful outcomes.</h2>
@@ -99,7 +99,7 @@ export default async function ServiceDetail({ params }: Props) {
         </div>
         <div className="mt-4 rounded-[26px] border border-white/[.08] p-6 sm:p-8">
           <p className="route-kicker">How we approach it</p>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 route-bento-grid magic-bento-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {s.approach.map((x) => (
               <div key={x} className="border-t border-white/[.12] pt-4">
                 <p className="mt-3 text-sm leading-6 text-white/65">{x}</p>
