@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -1718,63 +1718,83 @@ const supportTiers = [
 ];
 
 function Support() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="support"
-      className="relative border-y border-white/[.07] py-24 sm:py-28 md:py-36 section-grid-bg"
+      className="support-plans-section relative border-y border-white/[.07] py-24 sm:py-28 md:py-36 section-grid-bg"
     >
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:items-start">
-          <div className="lg:sticky lg:top-28">
+        <div className="support-plans-layout">
+          <div className="support-plans-intro">
             <SectionLabel>Ongoing care</SectionLabel>
-            <h2 className="display mt-6 text-5xl leading-[.94] sm:text-6xl md:text-7xl">
-              Built to work.{" "}
-              <span className="text-white/25">Supported to last.</span>
+            <h2 className="display support-plans-heading mt-6">
+              Built to work. <span>Supported to last.</span>
             </h2>
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/42 md:text-base">
+            <p className="support-plans-intro-copy">
               Launch is not always the end of the work. We provide maintenance
               and technical support to help keep websites and digital systems
               functional, secure and up to date.
             </p>
-            <p className="mt-4 max-w-md text-xs leading-6 text-white/30">
+            <p className="support-plans-scope-note">
               Support can be arranged monthly or as a one-time engagement. Scope
               and fees depend on the system, complexity and support frequency.
             </p>
             <a
               href="#contact"
-              className="text-link-underline mt-8 inline-flex text-sm font-semibold text-[var(--accent)] transition hover:text-white"
+              className="support-plans-intro-link text-link-underline"
             >
-              Talk through support options ↗
+              Talk through support options <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="grid gap-3 md:grid-cols-3">
+
+          <div className="support-plans-grid" aria-label="Ongoing care plans">
             {supportTiers.map((tier, index) => (
               <motion.article
                 key={tier.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: index * 0.07 }}
-                className="magnetic-card flex flex-col rounded-[26px] border border-white/[.08] bg-white/[.025] p-5 sm:p-6"
+                className={`support-plan-card support-plan-card--${tier.name.toLowerCase()}`}
+                aria-labelledby={`support-plan-${tier.name.toLowerCase()}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.16 }}
+                transition={{
+                  duration: 0.52,
+                  delay: prefersReducedMotion ? 0 : index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
               >
-                <h3 className="display text-3xl">{tier.name}</h3>
-                <p className="mt-3 min-h-[68px] text-sm leading-6 text-white/42">
-                  {tier.fit}
-                </p>
-                <div className="my-5 h-px bg-white/[.08]" />
-                <ul className="grid gap-3">
-                  {tier.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-2 text-xs leading-5 text-white/58"
-                    >
-                      <span aria-hidden="true" className="text-[var(--accent)]">
-                        —
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="support-plan-card__topline">
+                  <span className="support-plan-card__level">{tier.name} support</span>
+                  <span className="support-plan-card__signal" aria-hidden="true">
+                    <span />
+                  </span>
+                </div>
+
+                <div className="support-plan-card__heading">
+                  <h3 id={`support-plan-${tier.name.toLowerCase()}`}>{tier.name}</h3>
+                  <p>{tier.fit}</p>
+                </div>
+
+                <div className="support-plan-card__divider" />
+
+                <div className="support-plan-card__features-wrap">
+                  <p className="support-plan-card__features-label">What&apos;s included</p>
+                  <ul className="support-plan-card__features" aria-label={`${tier.name} support features`}>
+                    {tier.items.map((item) => (
+                      <li key={item}>
+                        <span className="support-plan-card__feature-mark" aria-hidden="true">
+                          <svg viewBox="0 0 16 16" fill="none">
+                            <path d="m3.5 8.2 2.8 2.7 6.2-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+                          </svg>
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <a
                   href="#contact"
                   onClick={() => {
@@ -1783,28 +1803,26 @@ function Support() {
                         tier: tier.name,
                       });
                   }}
-                  className="mt-7 inline-flex items-center justify-between border-t border-white/[.08] pt-4 text-xs font-semibold text-white/70 transition hover:text-[var(--accent)]"
+                  className="support-plan-card__cta"
                 >
-                  Ask about {tier.name} <span aria-hidden="true">↗</span>
+                  <span>Ask about {tier.name}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </motion.article>
             ))}
           </div>
         </div>
-        <div className="mt-4 rounded-[22px] border border-white/[.07] bg-white/[.02] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
-          <div>
-            <h3 className="text-sm font-semibold text-white/78">
-              Need something more specific?
-            </h3>
-            <p className="mt-1 text-xs leading-5 text-white/38">
+
+        <div className="support-custom-callout">
+          <div className="support-custom-callout__copy">
+            <span className="support-custom-callout__eyebrow">Outside these plans</span>
+            <h3>Need something more specific?</h3>
+            <p>
               Custom maintenance arrangements can be shaped around your system
               and support requirements.
             </p>
           </div>
-          <a
-            href="#contact"
-            className="text-link-underline mt-4 inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[var(--accent)] sm:mt-0"
-          >
+          <a href="#contact" className="support-custom-callout__link">
             Talk through a custom plan <span aria-hidden="true">↗</span>
           </a>
         </div>
