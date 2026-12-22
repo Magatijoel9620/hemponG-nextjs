@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import MarketingShell from "@/components/MarketingShell";
 import ProjectEnquiryCTA from "@/components/ProjectEnquiryCTA";
+import Reveal from "@/components/Reveal";
 import { services } from "@/lib/services";
+
 export const metadata: Metadata = {
   title: "Website, Software & Digital Services in Kenya",
   description:
@@ -14,43 +17,68 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <MarketingShell>
-      <section className="section-shell py-12 sm:py-20">
-        <p className="route-kicker">What we do · Services</p>
-        <h1 className="display mt-5 max-w-5xl text-5xl leading-[.94] sm:text-6xl md:text-8xl">
-          Digital work, <span className="text-white/25">built around</span> the
-          business.
-        </h1>
-        <p className="mt-7 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
-          Explore the areas where we help businesses and organisations improve
-          their digital presence, operations and products. Each service page
-          explains where it fits and what a project can involve.
-        </p>
-        <div className="mt-12 route-bento-grid magic-bento-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {services.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="route-card group p-6 sm:p-7"
+      <section className="services-directory-section section-shell">
+        <header className="services-directory-hero">
+          <p className="route-kicker">What we do · Services</p>
+          <h1 className="display">
+            Digital work, <span>built around</span> the business.
+          </h1>
+          <p>
+            Explore the areas where we help businesses and organisations improve
+            their digital presence, operations and products. Each service is
+            grounded in real delivery experience and shaped around the work it
+            needs to do.
+          </p>
+        </header>
+
+        <div className="services-directory-grid" aria-label="Hempon services">
+          {services.map((service, index) => (
+            <Reveal
+              key={service.slug}
+              delay={(index % 2) * 0.07}
+              className="service-directory-reveal"
             >
-              <div className="flex items-center justify-between">
-                <span className="route-kicker">{s.eyebrow}</span>
-              </div>
-              <h2 className="display mt-12 text-3xl">{s.name}</h2>
-              <p className="mt-3 min-h-[5.5rem] text-sm leading-6 text-white/50">
-                {s.summary}
-              </p>
-              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-[var(--accent)]">
-                Explore service <span>↗</span>
-              </span>
-            </Link>
+              <Link
+                href={`/services/${service.slug}`}
+                className="service-directory-card group"
+              >
+                <div className="service-directory-card__media">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 679px) 100vw, (max-width: 1023px) 50vw, 46vw"
+                    className="service-directory-card__image"
+                  />
+                  <span className="service-directory-card__scrim" aria-hidden="true" />
+                  <span className="service-directory-card__eyebrow">{service.eyebrow}</span>
+                  <span className="service-directory-card__signal" aria-hidden="true">
+                    <span />
+                  </span>
+                </div>
+                <div className="service-directory-card__body">
+                  <div className="service-directory-card__heading">
+                    <h2 className="display">{service.name}</h2>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                  <p>{service.summary}</p>
+                  <span className="service-directory-card__action">
+                    Explore service <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
-        <div className="route-panel mt-8 flex flex-col gap-5 rounded-[26px] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+
+        <div className="route-panel services-directory-cta">
           <div>
             <p className="route-kicker">Not sure where to begin?</p>
-            <h2 className="display mt-2 text-2xl sm:text-3xl">
-              Tell us what you are trying to improve.
-            </h2>
+            <h2 className="display">Tell us what you are trying to improve.</h2>
+            <p>
+              We can help identify the right starting point and shape a useful
+              next step around your requirements.
+            </p>
           </div>
           <ProjectEnquiryCTA
             service="Not sure yet"

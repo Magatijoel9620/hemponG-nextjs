@@ -26,7 +26,7 @@ const destinations = [
     action: "See what we've built",
   },
   {
-    eyebrow: "Projects · Case studies · Our work",
+    eyebrow: "Projects · Client work · Digital solutions",
     title: "Portfolio",
     description:
       "Explore our projects, completed solutions and the work we've delivered for businesses.",

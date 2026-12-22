@@ -1,82 +1,111 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MarketingShell from "@/components/MarketingShell";
 import ProjectEnquiryCTA from "@/components/ProjectEnquiryCTA";
 import WhatsAppEnquiryLink from "@/components/WhatsAppEnquiryLink";
+import Reveal from "@/components/Reveal";
 import { getService, services } from "@/lib/services";
+
 type Props = { params: Promise<{ slug: string }> };
+
+const approachStages = ["Understand", "Shape", "Build", "Validate"];
+
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const s = getService(slug);
-  if (!s) return {};
+  const service = getService(slug);
+  if (!service) return {};
+
   return {
-    title: `${s.name} | ${s.eyebrow} in Kenya`,
-    description: s.summary,
-    alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: `${s.name} | Hempon Group`, description: s.summary },
+    title: `${service.name} | ${service.eyebrow} in Kenya`,
+    description: service.summary,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.name} | Hempon Group`,
+      description: service.summary,
+      images: [service.image],
+    },
   };
 }
+
+function resolveRelatedProject(label: string) {
+  const value = label.toLowerCase();
+  if (value.includes("farmora")) return "farmora";
+  if (value.includes("landlord")) return "landlord-ledger";
+  if (value.includes("invoice")) return "invoiceeasy";
+  if (value.includes("finai")) return "finai";
+  if (value.includes("kanyi")) return "kanyi-advocates";
+  if (value.includes("google")) return "google-sheets-automation";
+  return null;
+}
+
 export default async function ServiceDetail({ params }: Props) {
   const { slug } = await params;
-  const s = getService(slug);
-  if (!s) notFound();
+  const service = getService(slug);
+  if (!service) notFound();
+
   return (
     <MarketingShell>
-      <section className="section-shell py-10 sm:py-16">
-        <Link
-          href="/services"
-          className="text-xs text-white/45 transition hover:text-[var(--accent)]"
-        >
+      <section className="service-detail-section section-shell">
+        <Link href="/services" className="service-detail-back-link">
           ← All services
         </Link>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
-          <div>
-            <p className="route-kicker">{s.eyebrow} · Hempon services</p>
-            <h1 className="display mt-5 max-w-4xl text-5xl leading-[.94] sm:text-6xl md:text-7xl">
-              {s.headline}
-            </h1>
-            <p className="mt-7 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
-              {s.summary}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+
+        <div className="service-detail-hero">
+          <div className="service-detail-hero__copy">
+            <p className="route-kicker">{service.eyebrow} · Hempon services</p>
+            <h1 className="display">{service.headline}</h1>
+            <p className="service-detail-hero__summary">{service.summary}</p>
+            <div className="service-detail-hero__actions">
               <ProjectEnquiryCTA
-                service={s.name}
+                service={service.name}
                 className="route-link route-link-primary"
               >
                 Let’s talk about your needs
               </ProjectEnquiryCTA>
-              <WhatsAppEnquiryLink service={s.name} source="service_page">
+              <WhatsAppEnquiryLink service={service.name} source="service_page">
                 Ask us on WhatsApp
               </WhatsAppEnquiryLink>
-              <Link
-                href="/products"
-                className="route-link route-link-secondary"
-              >
+              <Link href="/products" className="route-link route-link-secondary">
                 Explore our products
               </Link>
             </div>
           </div>
-          <aside className="route-panel rounded-[26px] p-6 sm:p-8">
-            <p className="route-kicker">A good fit when</p>
-            <p className="mt-4 text-sm leading-7 text-white/68">{s.fit}</p>
+
+          <aside className="service-detail-hero__aside">
+            <figure className="service-detail-hero__visual">
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 43vw"
+                className="service-detail-hero__image"
+              />
+              <span className="service-detail-hero__visual-scrim" aria-hidden="true" />
+              <figcaption>{service.imageCaption}</figcaption>
+            </figure>
+            <div className="route-panel service-detail-fit">
+              <p className="route-kicker">A good fit when</p>
+              <p>{service.fit}</p>
+            </div>
           </aside>
         </div>
-        <div className="mt-16 route-bento-grid magic-bento-grid grid gap-4 md:mt-24 md:grid-cols-2">
+
+        <div className="mt-16 route-bento-grid magic-bento-grid service-detail-outcomes md:mt-24">
           <div className="route-panel rounded-[26px] p-6 sm:p-8">
             <p className="route-kicker">What this should improve</p>
             <h2 className="display mt-3 text-3xl">Useful outcomes.</h2>
             <ul className="mt-6 space-y-4">
-              {s.outcomes.map((x) => (
-                <li
-                  key={x}
-                  className="flex gap-3 text-sm leading-6 text-white/65"
-                >
+              {service.outcomes.map((outcome) => (
+                <li key={outcome} className="flex gap-3 text-sm leading-6 text-white/65">
                   <span className="text-[var(--accent)]">✳</span>
-                  <span>{x}</span>
+                  <span>{outcome}</span>
                 </li>
               ))}
             </ul>
@@ -85,95 +114,123 @@ export default async function ServiceDetail({ params }: Props) {
             <p className="route-kicker">What a project can include</p>
             <h2 className="display mt-3 text-3xl">Possible deliverables.</h2>
             <ul className="mt-6 space-y-4">
-              {s.deliverables.map((x) => (
-                <li
-                  key={x}
-                  className="flex gap-3 text-sm leading-6 text-white/65"
-                >
+              {service.deliverables.map((deliverable) => (
+                <li key={deliverable} className="flex gap-3 text-sm leading-6 text-white/65">
                   <span className="text-[var(--accent)]">—</span>
-                  <span>{x}</span>
+                  <span>{deliverable}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <div className="mt-4 rounded-[26px] border border-white/[.08] p-6 sm:p-8">
-          <p className="route-kicker">How we approach it</p>
-          <div className="mt-6 route-bento-grid magic-bento-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {s.approach.map((x) => (
-              <div key={x} className="border-t border-white/[.12] pt-4">
-                <p className="mt-3 text-sm leading-6 text-white/65">{x}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="mt-14">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+
+        <section className="service-detail-examples" aria-labelledby="service-examples-heading">
+          <header className="service-detail-section-heading">
             <div>
               <p className="route-kicker">Related work</p>
-              <h2 className="display mt-2 text-3xl sm:text-4xl">
-                Examples from the workbench.
-              </h2>
+              <h2 id="service-examples-heading" className="display">Relevant work in practice.</h2>
+            </div>
+            <p>Selected examples that show how this kind of work can take shape.</p>
+          </header>
+          <div className="service-detail-examples__grid">
+            {service.examples.map((example, index) => (
+              <Reveal key={example.title} delay={index * 0.08} className="service-detail-example-reveal">
+                <article className="service-detail-example-card">
+                  <div className="service-detail-example-card__media">
+                    <Image
+                      src={example.image}
+                      alt={example.imageAlt}
+                      fill
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 40vw"
+                      className="service-detail-example-card__image"
+                    />
+                  </div>
+                  <div className="service-detail-example-card__copy">
+                    <h3>{example.title}</h3>
+                    <p>{example.context}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="service-detail-approach" aria-labelledby="service-approach-heading">
+          <header className="service-detail-section-heading">
+            <div>
+              <p className="route-kicker">How we approach it</p>
+              <h2 id="service-approach-heading" className="display">A clear path from problem to delivery.</h2>
+            </div>
+            <p>Each engagement follows a considered sequence, with decisions made visible as the work moves forward.</p>
+          </header>
+
+          <div className="service-detail-flow">
+            <div className="service-detail-flow__track" aria-hidden="true">
+              <span />
+            </div>
+            {service.approach.map((step, index) => (
+              <Reveal
+                key={step}
+                delay={index * 0.075}
+                className={`service-detail-flow__reveal service-detail-flow__reveal--${index + 1}`}
+              >
+                <article className="service-detail-flow__step">
+                  <span className="service-detail-flow__node" aria-hidden="true">
+                    <span />
+                  </span>
+                  <div className="service-detail-flow__card">
+                    <p className="service-detail-flow__label">{approachStages[index]}</p>
+                    <p>{step}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="service-detail-related">
+          <div className="service-detail-section-heading">
+            <div>
+              <p className="route-kicker">Explore related work</p>
+              <h2 className="display">More from the project portfolio.</h2>
             </div>
             <a
               href="https://portfolio.hempongroup.co.ke/projects"
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-semibold text-[var(--accent)]"
+              className="service-detail-archive-link"
             >
-              Browse project archive ↗
+              Browse project archive <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {s.related.map((x) => {
-              const study = x.toLowerCase().includes("farmora")
-                ? "farmora"
-                : x.toLowerCase().includes("landlord")
-                  ? "landlord-ledger"
-                  : x.toLowerCase().includes("invoice")
-                    ? "invoiceeasy"
-                    : x.toLowerCase().includes("finai")
-                      ? "finai"
-                      : x.toLowerCase().includes("kanyi")
-                        ? "kanyi-advocates"
-                        : x.toLowerCase().includes("google")
-                          ? "google-sheets-automation"
-                          : null;
-              return study ? (
-                <Link
-                  key={x}
-                  href={`/case-studies/${study}`}
-                  className="rounded-full border border-white/[.1] bg-white/[.025] px-4 py-2.5 text-xs text-white/65 transition hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
-                >
-                  {x} ↗
+          <div className="service-detail-related__links">
+            {service.related.map((label) => {
+              const projectSlug = resolveRelatedProject(label);
+              return projectSlug ? (
+                <Link key={label} href={`/case-studies/${projectSlug}`} className="service-detail-related__link">
+                  {label} <span aria-hidden="true">↗</span>
                 </Link>
               ) : (
-                <span
-                  key={x}
-                  className="rounded-full border border-white/[.1] bg-white/[.025] px-4 py-2.5 text-xs text-white/65"
-                >
-                  {x}
-                </span>
+                <span key={label} className="service-detail-related__link is-static">{label}</span>
               );
             })}
           </div>
-        </div>
-        <div className="route-panel mt-14 flex flex-col gap-5 rounded-[26px] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        </section>
+
+        <div className="route-panel service-detail-cta">
           <div>
             <p className="route-kicker">Start with the problem</p>
-            <h2 className="display mt-2 text-2xl sm:text-3xl">
-              Let’s work out what makes sense.
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/48">
+            <h2 className="display">Let’s work out what makes sense.</h2>
+            <p>
               Share what you are trying to achieve. We can help shape a sensible
               next step.
             </p>
           </div>
           <ProjectEnquiryCTA
-            service={s.name}
+            service={service.name}
             className="route-link route-link-primary shrink-0"
           >
-            Let’s talk through your needs
+            Start an enquiry
           </ProjectEnquiryCTA>
         </div>
       </section>

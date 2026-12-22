@@ -280,6 +280,7 @@ function Nav() {
       "work",
       "capabilities",
       "process",
+      "insights",
       "about",
       "support",
       "contact",
@@ -373,10 +374,10 @@ function Nav() {
             aria-label="Main navigation"
             className="hidden items-center gap-0.5 xl:flex"
           >
-            {sectionLink("Work", "#work")}
+            {sectionLink("Selected work", "#work")}
 
             <details className="nav-dropdown group relative">
-              <summary className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white">
+              <summary aria-current={activeSection === "capabilities" ? "location" : undefined} className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white">
                 Services{" "}
                 <span className="text-[13.5px] transition group-open:rotate-180">
                   ⌄
@@ -407,7 +408,7 @@ function Nav() {
               href="/case-studies"
               className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
-              Case studies
+              Our Work
             </Link>
 
             <Link
@@ -419,13 +420,15 @@ function Nav() {
 
             <a
               href="#process"
+              aria-current={activeSection === "process" ? "location" : undefined}
               className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Process
             </a>
 
             <a
-              href="/insights"
+              href="#insights"
+              aria-current={activeSection === "insights" ? "location" : undefined}
               className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Insights
@@ -456,6 +459,7 @@ function Nav() {
               >
                 <a
                   href="#work"
+                  aria-current={activeSection === "work" ? "location" : undefined}
                   onClick={(event) =>
                     event.currentTarget
                       .closest("details.nav-mobile")
@@ -467,7 +471,7 @@ function Nav() {
                 </a>
 
                 <details className="mobile-nav-group group">
-                  <summary className="mobile-nav-link flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                  <summary aria-current={activeSection === "capabilities" ? "location" : undefined} className="mobile-nav-link flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
                     Services{" "}
                     <span className="text-white/35 transition group-open:rotate-180">
                       ⌄
@@ -487,17 +491,27 @@ function Nav() {
                   Products
                 </Link>
                 <Link href="/case-studies" className="mobile-nav-link">
-                  Case studies
+                  Our Work
                 </Link>
                 <Link href="/industries" className="mobile-nav-link">
                   Industries
                 </Link>
-                <a href="/insights" className="mobile-nav-link">
+                <a
+                  href="#insights"
+                  aria-current={activeSection === "insights" ? "location" : undefined}
+                  onClick={(event) =>
+                    event.currentTarget
+                      .closest("details.nav-mobile")
+                      ?.removeAttribute("open")
+                  }
+                  className="mobile-nav-link"
+                >
                   Insights
                 </a>
 
                 <a
                   href="#process"
+                  aria-current={activeSection === "process" ? "location" : undefined}
                   onClick={(event) =>
                     event.currentTarget
                       .closest("details.nav-mobile")
@@ -510,6 +524,7 @@ function Nav() {
 
                 <a
                   href="#about"
+                  aria-current={activeSection === "about" ? "location" : undefined}
                   onClick={(event) =>
                     event.currentTarget
                       .closest("details.nav-mobile")
@@ -522,6 +537,7 @@ function Nav() {
 
                 <a
                   href="#support"
+                  aria-current={activeSection === "support" ? "location" : undefined}
                   onClick={(event) =>
                     event.currentTarget
                       .closest("details.nav-mobile")
@@ -534,6 +550,7 @@ function Nav() {
 
                 <a
                   href="#contact"
+                  aria-current={activeSection === "contact" ? "location" : undefined}
                   onClick={(event) =>
                     event.currentTarget
                       .closest("details.nav-mobile")
@@ -1113,7 +1130,7 @@ function Work() {
   return (
     <section
       id="work"
-      className="relative py-24 sm:py-28 md:py-40 section-grid-bg"
+      className="selected-work-section relative py-24 sm:py-28 md:py-40 section-grid-bg"
     >
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -1147,46 +1164,48 @@ function Work() {
             </a>
           </div>
         </div>
-        <div className="mt-14 grid gap-5 md:mt-16 md:grid-cols-2">
+
+        <div className="selected-work-grid mt-14 md:mt-16">
           {projects.map((p, i) => (
             <motion.article
               key={p.name}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: (i % 4) * 0.06 }}
-              className="magnetic-card group overflow-hidden rounded-[28px] border border-white/[.08] bg-[#0b0f15]"
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.62, delay: (i % 3) * 0.06 }}
+              className="selected-work-card group"
             >
               <a
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"
-                className="block"
+                aria-label={`Explore ${p.name}`}
+                className="selected-work-card__media-link"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="selected-work-card__media">
                   <Image
                     src={p.image}
                     alt={`${p.name} project preview`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 60vw"
                     loading={i < 2 ? "eager" : "lazy"}
-                    className="object-cover transition duration-1000 group-hover:scale-[1.045]"
+                    className="selected-work-card__image"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-transparent to-black/5" />
-                  <div className="project-arrow absolute right-5 top-5 rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[10px] text-white/70 backdrop-blur">
+                  <span className="selected-work-card__scrim" />
+                  <span className="selected-work-card__type">{p.type}</span>
+                  <span className="selected-work-card__explore">
                     Explore <span aria-hidden="true">↗</span>
-                  </div>
+                  </span>
                 </div>
               </a>
-              <div className="p-6 sm:p-7">
-                <p className="mono text-[9px] uppercase tracking-[.22em] text-[var(--accent)]">
-                  {p.type}
-                </p>
-                <h3 className="display mt-2 text-2xl sm:text-3xl">{p.name}</h3>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                  {p.summary}
-                </p>
-                <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[.08] pt-5">
+
+              <div className="selected-work-card__content">
+                <div className="selected-work-card__copy">
+                  <h3 className="selected-work-card__title">{p.name}</h3>
+                  <p className="selected-work-card__summary">{p.summary}</p>
+                </div>
+
+                <div className="selected-work-card__actions">
                   <a
                     href={p.href}
                     target="_blank"
@@ -1200,7 +1219,7 @@ function Work() {
                         });
                       }
                     }}
-                    className="arrow-push inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/60 bg-[var(--accent)] px-4 py-2.5 text-[11px] font-bold text-[#071006] transition hover:-translate-y-0.5 hover:bg-[#b8d789]"
+                    className="selected-work-card__primary-action"
                   >
                     {[
                       "Farmora",
@@ -1212,7 +1231,7 @@ function Work() {
                       : p.name === "Website Creation"
                         ? "Explore service"
                         : "View project"}{" "}
-                    ↗
+                    <span aria-hidden="true">↗</span>
                   </a>
                   <a
                     href={
@@ -1233,9 +1252,9 @@ function Work() {
                         });
                       }
                     }}
-                    className="arrow-push inline-flex items-center gap-2 text-[11px] font-semibold text-white/55 transition hover:text-[var(--accent)]"
+                    className="selected-work-card__story-action"
                   >
-                    Read project story ↗
+                    Read project story <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -1280,7 +1299,7 @@ const featuredInsights = [
 
 function Insights() {
   return (
-    <section className="border-y border-white/[.07] py-20 sm:py-24 md:py-32 section-grid-bg">
+    <section id="insights" className="border-y border-white/[.07] py-20 sm:py-24 md:py-32 section-grid-bg">
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -1482,7 +1501,7 @@ const testimonials = [
       "Hempon Group understood the direction we wanted and translated the case study into a clean, convincing design. The mockup made the idea much easier to present and communicate.",
     name: "Rajesh",
     organization: "Clarity Solution",
-    project: "Case study design mockup",
+    project: "Project presentation design",
   },
   {
     quote:
@@ -2065,7 +2084,7 @@ function Footer() {
       links: [
         ["Services", "/services"],
         ["Products", "/products"],
-        ["Case studies", "/case-studies"],
+        ["Our Work", "/case-studies"],
         ["Industries", "/industries"],
         ["Insights", "/insights"],
         ["Hempon Portfolio", "https://portfolio.hempongroup.co.ke/"],
