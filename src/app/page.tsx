@@ -376,24 +376,39 @@ function Nav() {
           >
             {sectionLink("Selected work", "#work")}
 
-            <details className="nav-dropdown group relative">
-              <summary aria-current={activeSection === "capabilities" ? "location" : undefined} className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white">
+            <details className="nav-dropdown nav-dropdown--hover group relative">
+              <summary
+                aria-current={activeSection === "capabilities" ? "location" : undefined}
+                aria-haspopup="true"
+                className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white"
+              >
                 Services{" "}
-                <span className="text-[13.5px] transition group-open:rotate-180">
+                <span className="text-[13.5px] transition group-open:rotate-180 group-hover:rotate-180 group-focus-within:rotate-180">
                   ⌄
                 </span>
               </summary>
 
-              <div className="absolute left-0 top-full z-[80] mt-3 w-60 rounded-2xl border border-white/[.12] bg-[#0a0e14]/[.98] p-2 shadow-2xl">
-                {serviceLinks.map(([label, href]) => (
-                  <a
-                    key={href}
-                    href={href}
-                    className="block rounded-xl px-3 py-2.5 text-[18px] text-white/85 transition hover:bg-white/[.06] hover:text-white"
-                  >
-                    {label}
-                  </a>
-                ))}
+              <div className="nav-dropdown-panel absolute left-0 top-full z-[80] w-64 pt-3">
+                <div className="rounded-2xl border border-white/[.12] bg-[#0a0e14]/[.98] p-2 shadow-2xl shadow-black/40 backdrop-blur-2xl">
+                  {serviceLinks[0] && (
+                    <a
+                      href={serviceLinks[0][1]}
+                      className="arrow-push block rounded-xl px-3 py-2.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-white/[.05]"
+                    >
+                      {serviceLinks[0][0]} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  <div className="my-1 border-t border-white/[.08]" />
+                  {serviceLinks.slice(1).map(([label, href]) => (
+                    <a
+                      key={href}
+                      href={href}
+                      className="block rounded-xl px-3 py-2.5 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
               </div>
             </details>
 

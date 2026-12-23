@@ -4399,3 +4399,62 @@ a.testimonial-scroll-stack .testimonial-stack-org:hover { color: #d5edaa; }
     transform: none;
   }
 }
+
+/* Insights featured image — contained service-style media frame.
+   Replaces the oversized viewport-bleed treatment while leaving the
+   featured card composition, Farmora-first ordering and all other sections intact. */
+.insights-section .insights-feature__media {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.insights-section .insights-feature__media .insights-visual {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: clamp(20px, 2.3vw, 29px);
+  background: #101820;
+  filter: none;
+}
+
+.insights-section .insights-feature__media .insights-visual__image {
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+}
+
+.insights-section .insights-feature:hover .insights-visual__image {
+  transform: scale(1.025);
+}
+
+@media (max-width: 1023px) {
+  .insights-section .insights-feature__media {
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .insights-section .insights-feature__media .insights-visual {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 680px) {
+  .insights-section .insights-feature__media .insights-visual {
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insights-section .insights-feature__media .insights-visual__image {
+    transition: none !important;
+    transform: none !important;
+  }
+}
