@@ -120,7 +120,7 @@ export default function MarketingShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="pt-24 sm:pt-28">{children}</main>
-      <footer className="mt-24 border-t border-white/[.08] bg-[#080b0f] py-10 sm:mt-32">
+      <footer className="site-footer-frame mt-24 overflow-hidden bg-[#080b0f] py-10 sm:mt-32">
         <div className="section-shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="text-xs font-bold tracking-[.16em]">HEMPON GROUP</p><p className="mt-2 text-xs text-white/38">Digital products, websites and business systems.</p></div>
           <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/48">

@@ -2134,7 +2134,7 @@ function Footer() {
     .filter(Boolean) as string[][];
 
   return (
-    <footer className="footer-premium relative isolate overflow-hidden border-t border-white/[.08] pt-20 sm:pt-24">
+    <footer className="footer-premium site-footer-frame relative isolate overflow-hidden pt-20 sm:pt-24">
       <div
         aria-hidden="true"
         className="footer-glow pointer-events-none absolute inset-0"
@@ -2238,7 +2238,7 @@ function Footer() {
               <h3 className="text-sm font-bold tracking-wide text-white">
                 {group.title}
               </h3>
-              <div className="mt-6 grid justify-items-center gap-3.5 text-sm font-medium text-white/58 lg:justify-items-start">
+              <div className={`mt-6 grid justify-items-center gap-3.5 text-sm font-medium text-white/58 lg:justify-items-start ${group.title === "Quick links" ? "footer-quick-links" : ""}`}>
                 {group.links.map(([label, href]) =>
                   label === "Tell us what you’re planning" ? (
                     <button

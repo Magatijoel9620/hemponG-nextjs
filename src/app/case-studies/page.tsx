@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import MarketingShell from "@/components/MarketingShell";
+import DirectoryMarquee from "@/components/DirectoryMarquee";
 import { caseStudies } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
@@ -10,6 +11,12 @@ export const metadata: Metadata = {
     "Explore documented Hempon Group projects across business software, websites and workflow automation.",
   alternates: { canonical: "/case-studies" },
 };
+
+const projectMarqueeItems = caseStudies.map((item) => ({
+  label: item.title,
+  href: `/case-studies/${item.slug}`,
+  ariaLabel: `View ${item.title} project`,
+}));
 
 export default function CaseStudiesPage() {
   return (
@@ -26,7 +33,13 @@ export default function CaseStudiesPage() {
           measured.
         </p>
 
-        <div className="case-study-index-grid mt-12">
+        <DirectoryMarquee
+          ariaLabel="Browse selected projects"
+          items={projectMarqueeItems}
+          variant="projects"
+        />
+
+        <div className="case-study-index-grid">
           {caseStudies.map((item) => {
             const cover = item.gallery[0];
             return (

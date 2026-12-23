@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import MarketingShell from "@/components/MarketingShell";
+import DirectoryMarquee from "@/components/DirectoryMarquee";
 import Reveal from "@/components/Reveal";
 import { industries } from "@/lib/industries";
 import { industryVisuals } from "@/lib/industry-visuals";
@@ -12,6 +13,12 @@ export const metadata: Metadata = {
     "Explore digital services and practical software pathways for professional services, agriculture, property, small business and logistics.",
   alternates: { canonical: "/industries" },
 };
+
+const industryMarqueeItems = industries.map((item) => ({
+  label: item.name,
+  href: `/industries/${item.slug}`,
+  ariaLabel: `Explore ${item.name} industry pathway`,
+}));
 
 export default function IndustriesPage() {
   return (
@@ -42,6 +49,12 @@ export default function IndustriesPage() {
             </Link>
           </aside>
         </header>
+
+        <DirectoryMarquee
+          ariaLabel="Browse industry pathways"
+          items={industryMarqueeItems}
+          variant="industries"
+        />
 
         <div className="industry-index-grid" aria-label="Industry pathways">
           {industries.map((item, index) => {
