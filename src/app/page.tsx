@@ -12,6 +12,7 @@ import ProjectEnquiryCTA from "@/components/ProjectEnquiryCTA";
 import ProjectEnquiryModal from "@/components/ProjectEnquiryModal";
 import BackToTop from "@/components/BackToTop";
 import MarketingPageAnalytics from "@/components/MarketingPageAnalytics";
+import HomeCapabilityMarquee from "@/components/HomeCapabilityMarquee";
 import { StickyScrollStack, type ScrollStackItem } from "@/components/custom/blocks/motion/StickyScrollStackBlock";
 
 const services = [
@@ -779,14 +780,7 @@ function Hero() {
           </motion.div>
         </div>
       </div>
-      <div className="section-shell relative flex items-center justify-between border-t border-white/[.07] py-4">
-        <span className="mono text-[9px] uppercase tracking-[.25em] text-white/25">
-          Journey Along...
-        </span>
-        {/* <span className="mono text-[9px] uppercase tracking-[.25em] text-white/25">
-          01 — 07
-        </span> */}
-      </div>
+      <HomeCapabilityMarquee />
     </section>
   );
 }
