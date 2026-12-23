@@ -610,7 +610,12 @@ a {
   position: relative;
   isolation: isolate;
 }
-.inner-page-grid::before {
+.inner-page-footer {
+  position: relative;
+  isolation: isolate;
+}
+.inner-page-grid::before,
+.inner-page-footer::before {
   content: "";
   position: absolute;
   inset: 0;
