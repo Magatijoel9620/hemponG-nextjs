@@ -928,8 +928,8 @@ function Services() {
               {services.map(([title, desc, tech], i) => {
                 const isActive = activeService === title;
                 const visuals = [
-                  { image: "/assets/portfolio/kanyi-j-app.png", alt: "Professional website interface" },
-                  { image: "/assets/LL_landscape.jpg", alt: "Property operations dashboard" },
+                  { image: "/assets/digital_exp.png", alt: "Professional website interface" },
+                  { image: "/assets/famora_landscape.jpg", alt: "operations dashboard" },
                   { image: "/assets/ie_landscape.jpg", alt: "Mobile invoicing product interface" },
                   { image: "/assets/portfolio/google-sheets-automation.png", alt: "Connected workflow automation" },
                   { image: "/assets/finai_landscape.png", alt: "AI-powered business finance interface" },

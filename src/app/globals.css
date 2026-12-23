@@ -4372,6 +4372,7 @@ a.testimonial-scroll-stack .testimonial-stack-org:hover { color: #d5edaa; }
 /* Small correction — desktop Services navigation opens on hover and keyboard focus.
    This namespace is limited to the desktop Services dropdown; mobile disclosure stays tap-driven. */
 .nav-header .nav-dropdown--hover > .nav-dropdown-panel {
+  display: block;
   visibility: hidden;
   opacity: 0;
   transform: translateY(7px);

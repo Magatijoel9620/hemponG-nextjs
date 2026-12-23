@@ -31,7 +31,7 @@ export const services: ServiceDefinition[] = [
     summary:
       "Professional websites and focused landing pages that help people understand your business, trust what you offer and take action.",
     fit: "For businesses and organisations that need a clearer online presence, a stronger first impression or a more useful route from discovery to enquiry.",
-    image: "/services/hempon-website-homepage.webp",
+    image: "/assets/digital_exp.png",
     imageAlt: "Hempon Group website homepage showing its digital products and services",
     imageCaption: "Hempon Group website experience",
     outcomes: [
