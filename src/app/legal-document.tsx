@@ -109,7 +109,7 @@ export default function LegalDocument({
   );
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
+    <main className="inner-page-grid min-h-screen bg-[var(--bg)] px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
       <div className="section-shell">
         <header className="flex items-center justify-between border-b border-white/[.08] pb-5">
           <Link href="/" aria-label="Hempon Group home">

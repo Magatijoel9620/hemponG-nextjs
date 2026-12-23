@@ -65,8 +65,8 @@ a {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(169, 200, 117, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(169, 200, 117, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(169, 200, 117, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 200, 117, 0.12) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
@@ -587,8 +587,8 @@ a {
   pointer-events: none;
   opacity: 0.52;
   background-image:
-    linear-gradient(rgba(169, 200, 117, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(169, 200, 117, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(169, 200, 117, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 200, 117, 0.10) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(
     to bottom,
@@ -601,6 +601,33 @@ a {
 .section-grid-bg > .section-shell {
   position: relative;
   z-index: 1;
+}
+
+/* Consistent lime grid canvas behind every inner-page content area.
+   The same spacing, line weight and subdued opacity are used as the
+   approved homepage section grid; the fade keeps long pages calm. */
+.inner-page-grid {
+  position: relative;
+  isolation: isolate;
+}
+.inner-page-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.52;
+  background-image:
+    linear-gradient(rgba(169, 200, 117, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 200, 117, 0.10) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 12%,
+    black 82%,
+    transparent
+  );
 }
 
 /* Gentle magnetic response for cards and rounded controls */
@@ -684,8 +711,8 @@ a {
 }
 .footer-premium .grid-bg {
   background-image:
-    linear-gradient(rgba(169, 200, 117, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(169, 200, 117, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(169, 200, 117, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 200, 117, 0.11) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: linear-gradient(to bottom, black, transparent 92%);
 }
