@@ -4380,19 +4380,12 @@ a.testimonial-scroll-stack .testimonial-stack-org:hover { color: #d5edaa; }
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
 }
 .nav-header .nav-dropdown--hover:focus-within > .nav-dropdown-panel,
-.nav-header .nav-dropdown--hover[open] > .nav-dropdown-panel {
+.nav-header .nav-dropdown--hover[open] > .nav-dropdown-panel,
+.nav-header .nav-dropdown--hover:hover > .nav-dropdown-panel {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
-}
-@media (hover: hover) and (pointer: fine) {
-  .nav-header .nav-dropdown--hover:hover > .nav-dropdown-panel {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-header .nav-dropdown--hover > .nav-dropdown-panel {

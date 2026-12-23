@@ -58,7 +58,25 @@ export default function MarketingShell({ children }: { children: ReactNode }) {
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
-            <details className="nav-dropdown nav-dropdown--hover group relative">
+            <details
+              className="nav-dropdown nav-dropdown--hover group relative"
+              onMouseEnter={(event) => {
+                event.currentTarget.open = true;
+              }}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) {
+                  event.currentTarget.open = false;
+                }
+              }}
+              onFocus={(event) => {
+                event.currentTarget.open = true;
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) {
+                  event.currentTarget.open = false;
+                }
+              }}
+            >
               <summary aria-current={isServicePage ? "page" : undefined} aria-haspopup="true" className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">
                 Services <span className="text-[9px] transition group-open:rotate-180 group-hover:rotate-180 group-focus-within:rotate-180">⌄</span>
               </summary>

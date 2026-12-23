@@ -376,7 +376,25 @@ function Nav() {
           >
             {sectionLink("Selected work", "#work")}
 
-            <details className="nav-dropdown nav-dropdown--hover group relative">
+            <details
+              className="nav-dropdown nav-dropdown--hover group relative"
+              onMouseEnter={(event) => {
+                event.currentTarget.open = true;
+              }}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) {
+                  event.currentTarget.open = false;
+                }
+              }}
+              onFocus={(event) => {
+                event.currentTarget.open = true;
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) {
+                  event.currentTarget.open = false;
+                }
+              }}
+            >
               <summary
                 aria-current={activeSection === "capabilities" ? "location" : undefined}
                 aria-haspopup="true"
