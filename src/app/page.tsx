@@ -1220,9 +1220,6 @@ function Work() {
                   />
                   <span className="selected-work-card__scrim" />
                   <span className="selected-work-card__type">{p.type}</span>
-                  <span className="selected-work-card__explore">
-                    Explore <span aria-hidden="true">↗</span>
-                  </span>
                 </div>
               </a>
 
