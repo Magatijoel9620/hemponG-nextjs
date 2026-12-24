@@ -93,7 +93,7 @@ export default function CaseStudiesPage() {
           </p>
           <Link
             href="/services"
-            className="arrow-push mt-6 inline-flex text-xs font-bold text-[var(--accent)]"
+            className="arrow-push mt-6 inline-flex min-h-11 items-center text-sm font-bold text-[var(--accent)]"
           >
             Explore services <span aria-hidden="true">↗</span>
           </Link>

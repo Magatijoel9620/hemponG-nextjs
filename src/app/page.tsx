@@ -332,7 +332,7 @@ function Nav() {
       key={label}
       href={href}
       aria-current={activeSection === href.slice(1) ? "location" : undefined}
-      className={`nav-link rounded-full px-3 py-2 text-[17.5px] font-medium transition hover:bg-transparent hover:text-white ${
+      className={`nav-link rounded-full px-3 py-2 text-[15.5px] font-medium transition hover:bg-transparent hover:text-white ${
         activeSection === href.slice(1)
           ? "text-[var(--accent)]"
           : "text-white/95"
@@ -399,7 +399,7 @@ function Nav() {
               <summary
                 aria-current={activeSection === "capabilities" ? "location" : undefined}
                 aria-haspopup="true"
-                className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white"
+                className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white"
               >
                 Services{" "}
                 <span className="text-[13.5px] transition group-open:rotate-180 group-hover:rotate-180 group-focus-within:rotate-180">
@@ -412,7 +412,7 @@ function Nav() {
                   {serviceLinks[0] && (
                     <a
                       href={serviceLinks[0][1]}
-                      className="arrow-push block rounded-xl px-3 py-2.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-white/[.05]"
+                      className="arrow-push block min-h-11 rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--accent)] transition hover:bg-white/[.05]"
                     >
                       {serviceLinks[0][0]} <span aria-hidden="true">↗</span>
                     </a>
@@ -433,21 +433,21 @@ function Nav() {
 
             <Link
               href="/products"
-              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Products
             </Link>
 
             <Link
               href="/case-studies"
-              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Our Work
             </Link>
 
             <Link
               href="/industries"
-              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Industries
             </Link>
@@ -455,7 +455,7 @@ function Nav() {
             <a
               href="#process"
               aria-current={activeSection === "process" ? "location" : undefined}
-              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Process
             </a>
@@ -463,7 +463,7 @@ function Nav() {
             <a
               href="#insights"
               aria-current={activeSection === "insights" ? "location" : undefined}
-              className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
+              className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 hover:bg-transparent hover:text-white"
             >
               Insights
             </a>
@@ -482,7 +482,7 @@ function Nav() {
             <details className="nav-mobile group relative xl:hidden">
               <summary
                 aria-label="Open navigation menu"
-                className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/[.12] bg-white/[.04] text-white/75 [&::-webkit-details-marker]:hidden"
+                className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-white/[.12] bg-white/[.04] text-white/85 [&::-webkit-details-marker]:hidden"
               >
                 <span className="text-[27px]">☰</span>
               </summary>
@@ -930,7 +930,7 @@ function Services() {
             </div>
             <Link
               href="/services"
-              className="text-link-underline mt-5 inline-flex items-center gap-2 text-xs font-semibold text-(--accent) transition hover:text-white"
+              className="text-link-underline mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-(--accent) transition hover:text-white"
             >
               Explore all services <span aria-hidden="true">↗</span>
             </Link>
@@ -982,7 +982,7 @@ function Services() {
                       <span className="mt-auto block">
                         <span className="display block text-2xl tracking-[-.045em] sm:text-3xl">{title}</span>
                         <span className="mt-2 block max-w-md text-sm leading-6 text-white/95">{desc}</span>
-                        <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--accent)] transition-all group-hover:gap-3">
+                        <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold uppercase tracking-[.12em] text-[var(--accent)] transition-all group-hover:gap-3">
                           {isActive ? "Selected ✓" : "Explore ↗"}
                         </span>
                       </span>
@@ -1022,13 +1022,13 @@ function Services() {
                     }
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-xs font-bold text-[#10140d] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                    className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-bold text-[#10140d] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                   >
                     Explore this idea together <span aria-hidden="true">↗</span>
                   </a>
                   <a
                     href={`/services/${activeService.toLowerCase().replaceAll(" ", "-")}`}
-                    className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-white/55 transition hover:text-[var(--accent)]"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/85 transition hover:text-[var(--accent)]"
                   >
                     View full service details <span aria-hidden="true">↗</span>
                   </a>
@@ -1132,13 +1132,13 @@ function Services() {
                             block: "start",
                           });
                       }}
-                      className="rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold text-white/75 transition hover:border-white/35 hover:text-white"
+                      className="min-h-11 rounded-full border border-white/20 px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:text-white"
                     >
                       Explore recommendation
                     </button>
                     <ProjectEnquiryCTA
                       service={recommendedService}
-                      className="rounded-full bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-[#071006] transition hover:brightness-110"
+                      className="min-h-11 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[#071006] transition hover:brightness-110"
                     >
                       Let’s talk about this direction
                     </ProjectEnquiryCTA>
@@ -1177,7 +1177,7 @@ function Work() {
             </p>
             <Link
               href="/products"
-              className="text-link-underline arrow-push mt-4 inline-flex items-center gap-2 text-xs font-semibold text-(--accent) transition hover:text-white"
+              className="text-link-underline arrow-push mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-(--accent) transition hover:text-white"
             >
               Explore the Hempon product centre ↗
             </Link>
@@ -1185,7 +1185,7 @@ function Work() {
               href="https://portfolio.hempongroup.co.ke/projects"
               target="_blank"
               rel="noreferrer"
-              className="text-link-underline arrow-push mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)] transition hover:text-white"
+              className="text-link-underline arrow-push mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--accent)] transition hover:text-white"
             >
               Browse the complete project archive ↗
             </a>
@@ -1377,7 +1377,7 @@ function Insights() {
               <p className="mt-4 text-sm leading-6 text-white/45">
                 {item.summary}
               </p>
-              <span className="mt-auto inline-flex items-center gap-2 pt-7 text-[11px] font-semibold text-white/65">
+              <span className="mt-auto inline-flex min-h-11 items-center gap-2 pt-7 text-sm font-semibold text-white/85">
                 Read the story{" "}
                 <span className="transition group-hover:translate-x-1">↗</span>
               </span>
@@ -1387,7 +1387,7 @@ function Insights() {
         <div className="mt-8">
           <a
             href="/insights"
-            className="text-link-underline inline-flex text-xs font-semibold text-[var(--accent)] hover:text-white"
+            className="text-link-underline inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:text-white"
           >
             Explore all insights ↗
           </a>
@@ -2212,7 +2212,7 @@ function Footer() {
               href="https://github.com/Magatijoel9620"
               target="_blank"
               rel="noopener noreferrer"
-              className="magnetic-control mt-4 flex w-fit items-center gap-2 rounded-full border border-white/[.12] bg-white/[.025] px-4 py-2.5 text-xs font-semibold text-white/75 transition hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+              className="magnetic-control mt-4 flex min-h-11 w-fit items-center gap-2 rounded-full border border-white/[.12] bg-white/[.025] px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
             >
               <svg
                 aria-hidden="true"
@@ -2320,15 +2320,15 @@ function Footer() {
         </div>
 
         <div id="footer-legal" className="border-t border-white/[.1] py-6">
-          <div className="flex flex-col items-center justify-between gap-4 text-center text-[10px] font-semibold uppercase tracking-[.16em] text-white/42 lg:flex-row lg:items-center lg:text-left">
+          <div className="flex flex-col items-center justify-between gap-4 text-center text-xs font-semibold uppercase tracking-[.12em] text-white/68 lg:flex-row lg:items-center lg:text-left">
             <span>
               © {new Date().getFullYear()} Hempon Group. All rights reserved.
             </span>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
-              <a href="/privacy-policy" className="transition hover:text-white">
+              <a href="/privacy-policy" className="footer-legal-link transition hover:text-white">
                 Privacy
               </a>
-              <a href="/terms" className="transition hover:text-white">
+              <a href="/terms" className="footer-legal-link transition hover:text-white">
                 Terms
               </a>
               <span className="text-white/30">Digital Engineering · Kenya</span>

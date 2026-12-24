@@ -26,8 +26,8 @@ const initialState: EnquiryState = {
   specificNeed: "", description: "", budget: "", timeline: "",
 };
 
-const fieldClass = "mt-2 w-full rounded-xl border border-white/[.12] bg-black/25 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/15";
-const labelClass = "block text-xs font-medium text-white/65";
+const fieldClass = "mt-2 w-full rounded-xl border border-white/[.16] bg-black/25 px-4 py-3 text-base text-white/95 outline-none transition placeholder:text-white/60 focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/15";
+const labelClass = "block text-sm font-semibold leading-6 text-white/90";
 
 function getCampaignAttribution() {
   const params = new URLSearchParams(window.location.search);
@@ -130,13 +130,13 @@ export default function ProjectEnquiryForm({ defaultService, source }: { default
   };
 
   return (
-    <div className="rounded-[24px] border border-white/10 bg-[#080c12] p-5 sm:p-7">
+    <div className="project-enquiry-form rounded-[24px] border border-white/10 bg-[#080c12] p-5 sm:p-7">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="mono text-[9px] uppercase tracking-[.22em] text-[var(--accent)]">Project enquiry</div>
+          <div className="mono text-[11px] uppercase tracking-[.16em] text-[var(--accent)]">Project enquiry</div>
           <h3 className="display mt-2 text-2xl sm:text-3xl">A few details will help us guide you.</h3>
         </div>
-        <span className="mono shrink-0 text-[10px] text-white/35">0{step} / 03</span>
+        <span className="mono shrink-0 text-xs text-white/70">0{step} / 03</span>
       </div>
       <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/10" aria-label={`Step ${step} of 3`}>
         <div className="h-full rounded-full bg-[var(--accent)] transition-all duration-300" style={{ width: progress }} />
@@ -147,8 +147,8 @@ export default function ProjectEnquiryForm({ defaultService, source }: { default
           <div className="text-sm font-semibold text-white">Thanks — we’ve got your enquiry.</div>
           <p className="mt-2 text-sm leading-6 text-white/65">{success}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href={`https://wa.me/254738219953?text=${encodeURIComponent(`Hi Hempon Group, I’ve just sent an enquiry about ${form.service}. I’d like to follow up on the next step.`)}`} target="_blank" rel="noreferrer" className="arrow-push inline-flex items-center rounded-full bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-[#071006] transition hover:brightness-110">Continue on WhatsApp <span aria-hidden="true">↗</span></a>
-            <button type="button" onClick={() => setSuccess("")} className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/75 hover:border-white/35">Send another enquiry</button>
+            <a href={`https://wa.me/254738219953?text=${encodeURIComponent(`Hi Hempon Group, I’ve just sent an enquiry about ${form.service}. I’d like to follow up on the next step.`)}`} target="_blank" rel="noreferrer" className="arrow-push inline-flex min-h-11 items-center rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[#071006] transition hover:brightness-110">Continue on WhatsApp <span aria-hidden="true">↗</span></a>
+            <button type="button" onClick={() => setSuccess("")} className="min-h-11 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/85 hover:border-white/40">Send another enquiry</button>
           </div>
         </div>
       ) : (
@@ -172,7 +172,7 @@ export default function ProjectEnquiryForm({ defaultService, source }: { default
               <label className={labelClass}>{servicePrompts[form.service]}
                 <textarea className={`${fieldClass} min-h-24 resize-y`} rows={3} maxLength={1000} value={form.specificNeed} onChange={(event) => update("specificNeed", event.target.value)} placeholder="A few details will help us understand the direction..." />
               </label>
-              <p className="text-xs leading-5 text-white/35">Not certain which service fits? Choose “Not sure yet”. We can work that out together.</p>
+              <p className="text-sm leading-6 text-white/72">Not certain which service fits? Choose “Not sure yet”. We can work that out together.</p>
             </div>
           )}
 
@@ -180,7 +180,7 @@ export default function ProjectEnquiryForm({ defaultService, source }: { default
             <div className="grid gap-4">
               <label className={labelClass}>Tell us a little about the project *
                 <textarea className={`${fieldClass} min-h-36 resize-y`} rows={5} required minLength={20} maxLength={5000} value={form.description} onChange={(event) => update("description", event.target.value)} placeholder="What are you trying to achieve? What is difficult today? What would a good outcome look like?" />
-                <span className="mt-1 block text-right text-[10px] text-white/30">{form.description.length}/5000</span>
+                <span className="mt-1 block text-right text-xs text-white/65">{form.description.length}/5000</span>
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className={labelClass}>Indicative budget <span className="text-white/30">(optional)</span>
@@ -191,14 +191,14 @@ export default function ProjectEnquiryForm({ defaultService, source }: { default
                 </label>
               </div>
               <label className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">Leave this field empty<input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
-              <p className="text-xs leading-5 text-white/35">Your details are used only to respond to this enquiry. Please do not include passwords, payment details or other sensitive credentials.</p>
+              <p className="text-sm leading-6 text-white/72">Your details are used only to respond to this enquiry. Please do not include passwords, payment details or other sensitive credentials.</p>
             </div>
           )}
 
           {error && <p className="mt-4 rounded-xl border border-red-400/20 bg-red-400/[.06] px-4 py-3 text-sm text-red-200" role="alert">{error}</p>}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[.08] pt-5">
-            {step > 1 ? <button type="button" onClick={() => { setError(""); setStep((current) => current - 1); }} className="rounded-full border border-white/15 px-5 py-3 text-xs font-semibold text-white/65 transition hover:border-white/30 hover:text-white">← Back</button> : <span className="text-[10px] text-white/30">* Required fields</span>}
-            <button type="submit" disabled={sending} className="rounded-full bg-[var(--accent)] px-6 py-3 text-xs font-bold text-[#10140d] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">{sending ? "Sending enquiry…" : step === 3 ? <>Send my enquiry <span aria-hidden="true">↗</span></> : "Continue →"}</button>
+            {step > 1 ? <button type="button" onClick={() => { setError(""); setStep((current) => current - 1); }} className="min-h-11 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:text-white">← Back</button> : <span className="text-xs text-white/70">* Required fields</span>}
+            <button type="submit" disabled={sending} className="min-h-11 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[#10140d] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">{sending ? "Sending enquiry…" : step === 3 ? <>Send my enquiry <span aria-hidden="true">↗</span></> : "Continue →"}</button>
           </div>
         </form>
       )}

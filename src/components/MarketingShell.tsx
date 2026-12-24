@@ -77,27 +77,27 @@ export default function MarketingShell({ children }: { children: ReactNode }) {
                 }
               }}
             >
-              <summary aria-current={isServicePage ? "page" : undefined} aria-haspopup="true" className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">
+              <summary aria-current={isServicePage ? "page" : undefined} aria-haspopup="true" className="nav-link flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">
                 Services <span className="text-[9px] transition group-open:rotate-180 group-hover:rotate-180 group-focus-within:rotate-180">⌄</span>
               </summary>
               <div className="nav-dropdown-panel absolute left-0 top-full z-[80] w-64 pt-3">
                 <div className="rounded-2xl border border-white/[.12] bg-[#0a0e14]/[.98] p-2 shadow-2xl shadow-black/40 backdrop-blur-2xl">
-                  <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="arrow-push block rounded-xl px-3 py-2.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-white/[.05]">Explore all services <span aria-hidden="true">↗</span></Link>
+                  <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="arrow-push block min-h-11 rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--accent)] transition hover:bg-white/[.05]">Explore all services <span aria-hidden="true">↗</span></Link>
                   <div className="my-1 border-t border-white/[.08]" />
                   {serviceLinks.map(([label, href]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className="block rounded-xl px-3 py-2.5 text-sm font-medium text-white/92 transition hover:bg-transparent hover:text-white">{label}</Link>)}
                 </div>
               </div>
             </details>
-            <Link href="/products" aria-current={isProductPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Products</Link>
-            <Link href="/case-studies" aria-current={isWorkPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Our Work</Link>
-            <Link href="/industries" aria-current={isIndustryPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Industries</Link>
-            <Link href="/insights" aria-current={isInsightsPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[17.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Insights</Link>
+            <Link href="/products" aria-current={isProductPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Products</Link>
+            <Link href="/case-studies" aria-current={isWorkPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Our Work</Link>
+            <Link href="/industries" aria-current={isIndustryPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Industries</Link>
+            <Link href="/insights" aria-current={isInsightsPage ? "page" : undefined} className="nav-link rounded-full px-3 py-2 text-[15.5px] font-medium text-white/95 transition hover:bg-transparent hover:text-white">Insights</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
             <Link href="/#contact" className="quiet-cta arrow-push rounded-full px-3 py-2.5 text-[15px] font-bold sm:px-4 sm:text-[16.5px]">Let’s talk <span aria-hidden="true">↗</span></Link>
             <details className="nav-mobile group relative lg:hidden">
-              <summary aria-label="Open navigation menu" className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/[.12] bg-white/[.04] text-white/75 [&::-webkit-details-marker]:hidden">
+              <summary aria-label="Open navigation menu" className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-white/[.12] bg-white/[.04] text-white/85 [&::-webkit-details-marker]:hidden">
                 <span className="text-lg leading-none">☰</span>
               </summary>
               <nav aria-label="Mobile navigation" className="absolute right-0 top-[calc(100%+12px)] max-h-[min(76dvh,560px)] w-[min(88vw,360px)] overflow-y-auto overscroll-contain rounded-2xl border border-white/[.12] bg-[#090d13]/[.98] p-3 shadow-2xl shadow-black/50 backdrop-blur-2xl">
@@ -122,9 +122,9 @@ export default function MarketingShell({ children }: { children: ReactNode }) {
       <main className="inner-page-grid pt-24 sm:pt-28">{children}</main>
       <footer className="inner-page-footer site-footer-frame mt-24 overflow-hidden bg-[#080b0f] py-10 sm:mt-32">
         <div className="section-shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div><p className="text-xs font-bold tracking-[.16em]">HEMPON GROUP</p><p className="mt-2 text-xs text-white/38">Digital products, websites and business systems.</p></div>
-          <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/48">
-            <Link href="/" className="hover:text-white">Home</Link><Link href="/services" className="hover:text-white">Services</Link><Link href="/products" className="hover:text-white">Products</Link><Link href="/case-studies" className="hover:text-white">Our Work</Link><Link href="/industries" className="hover:text-white">Industries</Link><Link href="/insights" className="hover:text-white">Insights</Link><a href="https://portfolio.hempongroup.co.ke/projects" target="_blank" rel="noreferrer" className="arrow-push hover:text-white">Portfolio <span aria-hidden="true">↗</span></a><a href="mailto:hempongroup@gmail.com" className="hover:text-white">Email Hempon</a><Link href="/#contact" className="arrow-push text-xs text-white/48 transition hover:text-[var(--accent)]">Let’s talk <span aria-hidden="true">↗</span></Link>
+          <div><p className="text-sm font-bold tracking-[.12em]">HEMPON GROUP</p><p className="mt-2 text-sm leading-6 text-white/72">Digital products, websites and business systems.</p></div>
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-white/76">
+            <Link href="/" className="hover:text-white">Home</Link><Link href="/services" className="hover:text-white">Services</Link><Link href="/products" className="hover:text-white">Products</Link><Link href="/case-studies" className="hover:text-white">Our Work</Link><Link href="/industries" className="hover:text-white">Industries</Link><Link href="/insights" className="hover:text-white">Insights</Link><a href="https://portfolio.hempongroup.co.ke/projects" target="_blank" rel="noreferrer" className="arrow-push hover:text-white">Portfolio <span aria-hidden="true">↗</span></a><a href="mailto:hempongroup@gmail.com" className="hover:text-white">Email Hempon</a><Link href="/#contact" className="arrow-push text-sm text-white/76 transition hover:text-[var(--accent)]">Let’s talk <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </footer>

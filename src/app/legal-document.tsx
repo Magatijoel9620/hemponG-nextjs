@@ -123,14 +123,14 @@ export default function LegalDocument({
               priority
             />
           </Link>
-          <nav className="flex gap-4 text-xs text-white/55 sm:gap-6">
-            <Link className="transition hover:text-white" href="/privacy-policy">
+          <nav className="flex min-h-11 items-center gap-4 text-sm text-white/75 sm:gap-6">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/privacy-policy">
               Privacy
             </Link>
-            <Link className="transition hover:text-white" href="/terms">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/terms">
               Terms
             </Link>
-            <Link className="transition hover:text-white" href="/">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/">
               Home
             </Link>
           </nav>

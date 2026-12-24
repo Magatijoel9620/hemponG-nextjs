@@ -43,7 +43,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <article className="case-study-page section-shell py-10 sm:py-16">
         <Link
           href="/case-studies"
-          className="text-xs text-white/45 transition hover:text-[var(--accent)]"
+          className="inline-flex min-h-11 items-center text-sm text-white/72 transition hover:text-[var(--accent)]"
         >
           ← All projects
         </Link>
@@ -150,7 +150,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-xs leading-5 text-white/35">
+          <p className="mt-5 text-sm leading-6 text-white/68">
             This project overview describes documented scope and capabilities. It does
             not imply measured business outcomes unless explicitly stated.
           </p>

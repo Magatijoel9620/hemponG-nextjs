@@ -4812,3 +4812,401 @@ a.testimonial-scroll-stack .testimonial-stack-org:hover { color: #d5edaa; }
     letter-spacing: 0.08em;
   }
 }
+
+
+/* Hempon Typography & Navigation Playbook — dedicated readability uplift.
+   Shared type tokens and scoped overrides improve reading comfort without
+   changing section layouts, routes, content, or interaction behaviour. */
+:root {
+  --type-reading: 1rem;
+  --type-secondary: 0.875rem;
+  --type-metadata: 0.75rem;
+  --type-eyebrow: 0.6875rem;
+  --type-navigation: 0.96875rem;
+  --type-action: 0.875rem;
+  --leading-reading: 1.55;
+}
+
+body {
+  font-size: var(--type-reading);
+  line-height: var(--leading-reading);
+}
+
+/* Navigation: keep desktop compact and give mobile links a comfortable tap area. */
+.nav-header .nav-link {
+  font-size: var(--type-navigation);
+  line-height: 1.45;
+}
+.nav-header .nav-dropdown-panel a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--type-secondary);
+  line-height: 1.45;
+}
+.nav-header .mobile-nav-link {
+  min-height: 44px;
+  padding: 12px 14px;
+  color: rgba(243, 245, 248, 0.9);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.nav-header .mobile-nav-sub {
+  min-height: 44px;
+  padding: 11px 12px;
+  color: rgba(243, 245, 248, 0.78);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.nav-header .nav-mobile > summary {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 420px) {
+  .nav-header .nav-shell .quiet-cta {
+    padding-inline: 10px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+}
+
+/* Inner-page footer: match the readability of the homepage footer. */
+.inner-page-footer .section-shell > div:first-child p:first-child {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.inner-page-footer .section-shell > div:first-child p:last-child {
+  color: rgba(243, 245, 248, 0.72);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.inner-page-footer .section-shell > div:last-child a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: rgba(243, 245, 248, 0.78);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.inner-page-footer .section-shell > div:last-child a:hover,
+.inner-page-footer .section-shell > div:last-child a:focus-visible {
+  color: var(--accent);
+}
+
+/* Eyebrows and metadata: preserve their compact role, but make them readable. */
+.route-kicker,
+.pricing-section .pricing-bento-card__eyebrow,
+.testimonial-scroll-stack .sticky-scroll-stack-eyebrow,
+.testimonial-scroll-stack .sticky-scroll-stack-badge,
+.support-plans-section .support-plan-card__level,
+.support-plans-section .support-custom-callout__eyebrow,
+.products-section .products-eyebrow,
+.products-section .products-card__platform,
+.products-section .products-card__category,
+.products-section .products-next-step__eyebrow,
+.industry-index-hero__aside-label,
+.industry-index-card__eyebrow,
+.industry-detail-study-card__label,
+.insights-section .insights-card__category,
+.insights-section .insights-feature__eyebrow,
+.services-directory-section .service-directory-card__eyebrow,
+.service-detail-section .service-detail-flow__label {
+  font-size: var(--type-eyebrow);
+  line-height: 1.5;
+}
+
+.mono[class~="text-[9px]"].uppercase,
+.mono[class~="text-[10px]"].uppercase {
+  font-size: var(--type-eyebrow);
+  line-height: 1.55;
+  letter-spacing: 0.15em;
+}
+.mono[class~="text-[10px]"]:not(.uppercase),
+.mono[class~="text-[11px]"]:not(.uppercase) {
+  font-size: var(--type-metadata);
+  line-height: 1.5;
+}
+
+.testimonial-scroll-stack .testimonial-stack-name {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.testimonial-scroll-stack .testimonial-stack-org,
+.testimonial-scroll-stack .testimonial-stack-project,
+.support-plans-section .support-plan-card__features-label,
+.products-section .products-card__detail-label,
+.products-section .products-category-list span,
+.case-studies-index-page .case-study-index-card__category,
+.selected-work-card__type,
+.case-study-page .case-study-gallery__heading > span,
+.case-study-page .case-study-gallery__caption,
+.industry-index-card__visual-status,
+.industry-index-card__services > span,
+.industry-detail-hero__signals > span,
+.industry-detail-hero__media-status,
+.industry-detail-hero__media-caption,
+.industry-detail-study-card__label,
+.insights-section .insights-card__meta,
+.insights-section .insights-topic,
+.insights-section .insights-visual__image-caption,
+.service-detail-section .service-detail-hero__visual figcaption,
+.pricing-section .pricing-bento-card__tags li {
+  font-size: var(--type-metadata);
+  line-height: 1.5;
+}
+
+/* Calls to action and useful links should not be rendered as tiny metadata. */
+.route-link,
+.pricing-section .pricing-bento-card__cta,
+.support-plans-section .support-plan-card__cta,
+.support-plans-section .support-custom-callout__link,
+.products-section .products-card__explore,
+.products-section .products-card__actions a,
+.products-section .products-next-step__link,
+.selected-work-card__explore,
+.selected-work-card__primary-action,
+.selected-work-card__story-action,
+.case-studies-index-page .case-study-index-card__action,
+.industry-index-hero__aside-link,
+.industry-index-card__action,
+.industry-detail-all-work,
+.service-detail-section .service-detail-archive-link,
+.service-detail-section .service-detail-related__link,
+.services-directory-section .service-directory-card__action,
+.insights-section .insights-card__action,
+.insights-section .insights-hero__work-link,
+.directory-marquee__link {
+  font-size: var(--type-action);
+  line-height: 1.45;
+}
+
+.route-link,
+.pricing-section .pricing-bento-card__cta,
+.products-section .products-next-step__link,
+.service-detail-section .service-detail-related__link {
+  min-height: 44px;
+}
+
+/* Supporting copy and card descriptions: 14px minimum, with stronger contrast. */
+.pricing-section .pricing-bento-card__description,
+.selected-work-card__summary,
+.case-studies-index-page .case-study-index-card__summary,
+.industry-index-hero__intro,
+.industry-index-hero__aside > p,
+.industry-index-card__summary,
+.industry-detail-study-card__body > p,
+.industry-detail-cta__copy > p:last-child,
+.products-section .products-description,
+.products-section .products-card__summary,
+.support-plans-section .support-plans-intro-copy,
+.support-plans-section .support-plans-scope-note,
+.support-plans-section .support-plan-card__heading p,
+.support-plans-section .support-plan-card__features li,
+.support-plans-section .support-custom-callout p,
+.services-directory-section .service-directory-card__body > p,
+.services-directory-section .services-directory-cta p:last-child,
+.service-detail-section .service-detail-hero__summary,
+.service-detail-section .service-detail-fit > p:last-child,
+.service-detail-section .service-detail-section-heading > p,
+.service-detail-section .service-detail-example-card__copy p,
+.service-detail-section .service-detail-flow__card > p:last-child,
+.service-detail-section .service-detail-cta p:last-child,
+.insights-section .insights-feature__summary,
+.insights-section .insights-card__summary,
+.insights-section .insights-list-heading > p {
+  color: rgba(243, 245, 248, 0.76);
+  font-size: clamp(14px, 0.98vw, 16px);
+  line-height: 1.7;
+}
+
+/* Compact labels and badges remain distinct from reading copy. */
+.pricing-section .pricing-bento-card__tags li,
+.products-section .products-category-list span,
+.insights-section .insights-topic {
+  color: rgba(243, 245, 248, 0.72);
+}
+.testimonial-scroll-stack .testimonial-stack-org,
+.testimonial-scroll-stack .testimonial-stack-project,
+.case-study-page .case-study-gallery__heading > span,
+.case-study-page .case-study-gallery__caption,
+.industry-index-card__visual-status,
+.industry-index-card__services > span,
+.industry-detail-hero__signals > span,
+.industry-detail-hero__media-status,
+.industry-detail-hero__media-caption,
+.industry-detail-study-card__label,
+.insights-section .insights-card__meta,
+.insights-section .insights-visual__image-caption,
+.products-section .products-card__detail-label {
+  color: rgba(243, 245, 248, 0.68);
+}
+
+/* Fix low-contrast paragraph utilities when they carry actual supporting copy.
+   Decorative faded display spans and image overlays are intentionally excluded. */
+main p[class~="text-white/35"],
+main p[class~="text-white/38"],
+main p[class~="text-white/40"],
+main p[class~="text-white/42"],
+main p[class~="text-white/45"],
+main p[class~="text-white/46"],
+main p[class~="text-white/48"],
+main p[class~="text-white/50"],
+main p[class~="text-white/52"] {
+  color: rgba(243, 245, 248, 0.72);
+}
+main p[class~="text-xs"] {
+  color: rgba(243, 245, 248, 0.72);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Form labels, inputs, placeholders and modal actions follow the 14–16px scale. */
+.project-enquiry-form [class~="text-white/30"],
+.project-enquiry-form [class~="text-white/35"] {
+  color: rgba(243, 245, 248, 0.68);
+}
+.project-enquiry-form input,
+.project-enquiry-form select {
+  min-height: 48px;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.project-enquiry-form textarea {
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.project-enquiry-form input::placeholder,
+.project-enquiry-form textarea::placeholder {
+  color: rgba(243, 245, 248, 0.62);
+  opacity: 1;
+}
+.project-enquiry-form label {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.project-enquiry-form button,
+.project-enquiry-form a {
+  font-size: 14px;
+}
+#project-enquiry-modal {
+  font-size: 15px;
+}
+#project-enquiry-modal > div:first-child > div:first-child > p {
+  color: rgba(243, 245, 248, 0.76);
+  font-size: 15px;
+  line-height: 1.6;
+}
+#project-enquiry-modal > div:first-child > button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Useful breadcrumbs are navigation, not metadata. */
+.industry-detail-breadcrumb,
+.service-detail-section .service-detail-back-link {
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+  color: rgba(243, 245, 248, 0.72);
+}
+
+/* Directory and capability marquees retain their approved dimensions. */
+.home-capability-marquee__item {
+  font-size: 12px;
+}
+@media (max-width: 639px) {
+  .home-capability-marquee__item {
+    font-size: 12px;
+  }
+  .directory-marquee__link {
+    font-size: 14px;
+  }
+}
+
+/* The green pricing CTA uses dark text for a safer contrast pairing. */
+.pricing-section .pricing-bento-card__cta {
+  color: #071006;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown > div,
+  .nav-mobile[open] > nav {
+    animation: none !important;
+  }
+}
+
+
+/* Final playbook alignment: industry reading copy and card-level actions. */
+.industry-detail-needs-list > li,
+.industry-detail-work-card > p,
+.industry-detail-study-card__body > p,
+.industry-detail-capabilities-note {
+  color: rgba(243, 245, 248, 0.76);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.industry-detail-capability {
+  font-size: 14px;
+}
+.industry-detail-all-work,
+.industry-detail-study-card__body > span,
+.testimonial-scroll-stack .sticky-scroll-stack-header-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Small mono labels are useful metadata, but should not disappear into the background. */
+main .mono[class~="text-white/25"],
+main .mono[class~="text-white/30"],
+main .mono[class~="text-white/32"],
+main .mono[class~="text-white/35"],
+main .mono[class~="text-white/38"],
+main .mono[class~="text-white/40"],
+main .mono[class~="text-white/42"],
+main .mono[class~="text-white/45"] {
+  color: rgba(243, 245, 248, 0.72);
+}
+
+/* Action links and controls that previously inherited 10–12px labels. */
+main a[class~="text-white/45"],
+main a[class~="text-white/48"],
+main a[class~="text-white/50"],
+main a[class~="text-white/52"],
+main a[class~="text-white/55"],
+main a[class~="text-white/58"],
+main a[class~="text-white/65"],
+main button[class~="text-white/45"],
+main button[class~="text-white/48"],
+main button[class~="text-white/50"],
+main button[class~="text-white/52"],
+main button[class~="text-white/55"],
+main button[class~="text-white/58"],
+main button[class~="text-white/65"] {
+  color: rgba(243, 245, 248, 0.84);
+}
+
+/* Homepage legal strip: links are navigation; copyright is metadata. */
+#footer-legal {
+  color: rgba(243, 245, 248, 0.68);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#footer-legal .footer-legal-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: rgba(243, 245, 248, 0.84);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#footer-legal .footer-legal-link:hover,
+#footer-legal .footer-legal-link:focus-visible {
+  color: var(--accent);
+}
