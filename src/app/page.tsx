@@ -157,6 +157,7 @@ const process = [
 const plans = [
   {
     name: "Starter Website",
+    icon: "website",
     price: "From KSh 15,000",
     desc: "A sharp, credible online presence for a small business or professional.",
     tags: ["1–5 pages", "Responsive", "Contact setup"],
@@ -165,6 +166,7 @@ const plans = [
   },
   {
     name: "Business Website",
+    icon: "business",
     price: "From KSh 30,000",
     desc: "A conversion-focused website with stronger structure, content and integrations.",
     tags: ["Multi-page", "SEO foundation", "Integrations"],
@@ -173,6 +175,7 @@ const plans = [
   },
   {
     name: "Online Store",
+    icon: "store",
     price: "From KSh 45,000",
     desc: "A practical e-commerce experience built around your catalogue and customers.",
     tags: ["Products", "Checkout", "Orders"],
@@ -181,6 +184,7 @@ const plans = [
   },
   {
     name: "Custom Solution",
+    icon: "custom",
     price: "Let's scope it",
     desc: "Business software, mobile apps and systems where the product needs to be engineered around you.",
     tags: ["Custom UX", "Database", "Automation"],
@@ -1669,7 +1673,28 @@ function Pricing() {
                     <span className="pricing-bento-card__eyebrow">
                       {featured ? "For growing businesses" : p.name === "Starter Website" ? "A clear first presence" : p.name === "Online Store" ? "Sell online" : "Built around your workflow"}
                     </span>
-                    <span className="pricing-bento-card__arrow" aria-hidden="true">↗</span>
+                    <span className="pricing-bento-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        {p.icon === "website" ? (
+                          <>
+                            <rect x="3" y="4" width="18" height="13" rx="2" />
+                            <path d="M8 21h8m-4-4v4" />
+                          </>
+                        ) : p.icon === "business" ? (
+                          <>
+                            <path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16M2 21h20" />
+                            <path d="M8 7h2m-2 4h2m-2 4h2m3-8h1m-1 4h1m-1 4h1m4-4h1m-1 4h1" />
+                          </>
+                        ) : p.icon === "store" ? (
+                          <>
+                            <path d="M5 8h14l1 13H4L5 8Z" />
+                            <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+                          </>
+                        ) : (
+                          <path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-7-2 14" />
+                        )}
+                      </svg>
+                    </span>
                   </div>
 
                   <div className="pricing-bento-card__body">

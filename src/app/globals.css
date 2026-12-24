@@ -1427,7 +1427,7 @@ form button:disabled {
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.pricing-section .pricing-bento-card__arrow {
+.pricing-section .pricing-bento-card__icon {
   display: grid;
   width: 36px;
   height: 36px;
@@ -1436,7 +1436,10 @@ form button:disabled {
   border: 1px solid rgba(255,255,255,.16);
   border-radius: 50%;
   color: rgba(255,255,255,.7);
-  font-size: 15px;
+}
+.pricing-section .pricing-bento-card__icon svg {
+  width: 18px;
+  height: 18px;
 }
 .pricing-section .pricing-bento-card__body {
   display: flex;
