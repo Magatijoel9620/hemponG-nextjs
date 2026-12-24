@@ -26,7 +26,7 @@ const destinations = [
     action: "See what we've built",
   },
   {
-    eyebrow: "Projects · Case studies · Our work",
+    eyebrow: "Projects · Client work · Digital solutions",
     title: "Portfolio",
     description:
       "Explore our projects, completed solutions and the work we've delivered for businesses.",
@@ -218,15 +218,15 @@ export default function WelcomeBanner() {
             aria-label="Close welcome message"
             className="
               absolute right-3 top-3 z-10
-              grid size-9 place-items-center
+              grid size-11 place-items-center
               rounded-full border border-white/[.12]
-              bg-white/[.035] text-white/60
+              bg-white/[.045] text-white/85
               transition duration-200
               hover:rotate-90 hover:border-white/25
               hover:bg-white/[.09] hover:text-white
               focus-visible:outline-2 focus-visible:outline-offset-2
               focus-visible:outline-[var(--accent)]
-              sm:right-6 sm:top-6 sm:size-10
+              sm:right-6 sm:top-6 sm:size-11
             "
           >
             <span aria-hidden="true" className="text-xl leading-none">
@@ -249,10 +249,10 @@ export default function WelcomeBanner() {
             />
 
             <div>
-              <p className="mono text-[9px] font-semibold uppercase tracking-[.2em] text-[var(--accent)] sm:text-[10px]">
+              <p className="mono text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--accent)]">
                 Hempon Group
               </p>
-              <p className="mt-1 text-[10px] text-white/45 sm:text-xs">
+              <p className="mt-1 text-sm leading-6 text-white/75">
                 Practical digital solutions
               </p>
             </div>
@@ -260,7 +260,7 @@ export default function WelcomeBanner() {
 
           <div className="mt-4 grid gap-2 sm:mt-7 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-6">
             <div>
-              <p className="mono mb-2 text-[8px] font-semibold uppercase tracking-[.2em] text-white/40 sm:mb-3 sm:text-[10px]">
+              <p className="mono mb-2 text-[11px] font-semibold uppercase tracking-[.16em] text-white/72 sm:mb-3">
                 We&apos;re glad you're here
               </p>
 
@@ -281,7 +281,7 @@ export default function WelcomeBanner() {
 
             <p
               id="hempon-welcome-description"
-              className="max-w-md text-[11px] leading-5 text-white/55 sm:text-sm sm:leading-7"
+              className="max-w-md text-sm leading-6 text-white/76 sm:text-base sm:leading-7"
             >
               Whether you're exploring our work, looking for a digital solution,
               or have an idea to share, you're in the right place.
@@ -305,10 +305,10 @@ export default function WelcomeBanner() {
           "
         >
           <div className="mb-3 flex items-center justify-between px-1 sm:mb-4">
-            <p className="mono text-[9px] font-semibold uppercase tracking-[.19em] text-white/40 sm:text-[10px]">
+            <p className="mono text-[11px] font-semibold uppercase tracking-[.16em] text-white/72">
               What would you like to explore?
             </p>
-            <span className="mono text-[9px] text-white/30">Choose a direction</span>
+            <span className="mono text-xs text-white/68">Choose a direction</span>
           </div>
 
           <nav
@@ -367,13 +367,13 @@ export default function WelcomeBanner() {
                 <span className="relative flex items-center justify-between">
                   <span
                     className="
-                      grid size-9 place-items-center rounded-xl
+                      grid size-11 place-items-center rounded-xl
                       border border-[var(--accent)]/25
                       bg-[var(--accent)]/[.08]
                       text-lg text-[var(--accent)]
                       transition duration-300
                       group-hover:rotate-6 group-hover:scale-105
-                      sm:size-10
+                      sm:size-11
                     "
                   >
                     {destination.icon}
@@ -381,7 +381,7 @@ export default function WelcomeBanner() {
                 </span>
 
                 <span className="relative mt-4 block sm:mt-8">
-                  <span className="mono block text-[8px] uppercase tracking-[.15em] text-[var(--accent)]/80 sm:text-[9px]">
+                  <span className="mono block text-[11px] uppercase tracking-[.12em] text-[var(--accent)]">
                     {destination.eyebrow}
                   </span>
 
@@ -389,13 +389,13 @@ export default function WelcomeBanner() {
                     {destination.title}
                   </span>
 
-                  <span className="mt-2 block max-w-sm text-[10px] leading-[1.6] text-white/50 sm:mt-3 sm:text-xs sm:leading-5">
+                  <span className="mt-2 block max-w-sm text-sm leading-6 text-white/76 sm:mt-3 sm:text-sm sm:leading-6">
                     {destination.description}
                   </span>
                 </span>
 
                 <span className="relative mt-auto flex items-center justify-between pt-3 sm:pt-5">
-                  <span className="text-[9px] font-bold uppercase tracking-[.13em] text-white/70 transition-colors group-hover:text-[var(--accent)] sm:text-[10px]">
+                  <span className="text-sm font-bold uppercase tracking-[.1em] text-white/85 transition-colors group-hover:text-[var(--accent)]">
                     {destination.action}
                   </span>
 
@@ -432,7 +432,7 @@ export default function WelcomeBanner() {
             sm:px-8 sm:py-4
           "
         >
-          <p className="text-[9px] leading-4 text-white/40 sm:text-[11px] sm:leading-5">
+          <p className="text-sm leading-6 text-white/72">
             Not sure where to start? Feel free to browse the website.
           </p>
 
@@ -440,18 +440,18 @@ export default function WelcomeBanner() {
             type="button"
             onClick={dismiss}
             className="
-              inline-flex min-h-10 w-full shrink-0
+              inline-flex min-h-11 w-full shrink-0
               items-center justify-center gap-2
               rounded-full bg-[var(--accent)]
               px-6 py-2.5
-              text-[9px] font-bold uppercase tracking-[.12em]
+              text-sm font-bold uppercase tracking-[.1em]
               text-[#080b10]
               transition duration-200
               hover:-translate-y-0.5 hover:brightness-110
               focus-visible:outline-2 focus-visible:outline-offset-2
               focus-visible:outline-[var(--accent)]
               motion-reduce:transform-none
-              sm:min-h-11 sm:w-auto sm:py-3 sm:text-[10px]
+              sm:min-h-11 sm:w-auto sm:py-3
             "
           >
             Continue to website{" "}

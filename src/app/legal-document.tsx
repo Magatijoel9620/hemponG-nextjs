@@ -109,7 +109,7 @@ export default function LegalDocument({
   );
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
+    <main className="inner-page-grid min-h-screen bg-[var(--bg)] px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
       <div className="section-shell">
         <header className="flex items-center justify-between border-b border-white/[.08] pb-5">
           <Link href="/" aria-label="Hempon Group home">
@@ -123,14 +123,14 @@ export default function LegalDocument({
               priority
             />
           </Link>
-          <nav className="flex gap-4 text-xs text-white/55 sm:gap-6">
-            <Link className="transition hover:text-white" href="/privacy-policy">
+          <nav className="flex min-h-11 items-center gap-4 text-sm text-white/75 sm:gap-6">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/privacy-policy">
               Privacy
             </Link>
-            <Link className="transition hover:text-white" href="/terms">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/terms">
               Terms
             </Link>
-            <Link className="transition hover:text-white" href="/">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/">
               Home
             </Link>
           </nav>
