@@ -35,7 +35,6 @@ type Campaign = {
 type Payload = { campaigns?: Campaign[] };
 
 const STORAGE_PREFIX = "hempon:campaign:";
-const SESSION_PREFIX = "hempon:campaign-session:";
 
 function safeUrl(value: string | null | undefined) {
   if (!value) return null;
@@ -107,17 +106,10 @@ function CampaignItem({
   onDismiss: (id: string) => void;
 }) {
   const [dismissed, setDismissed] = useState(false);
-  const [eligible, setEligible] = useState(false);
-
-  useEffect(() => {
-    const allowed = !isDismissed(campaign) && !wasSeen(campaign);
-    setEligible(allowed);
-    if (allowed) markSeen(campaign);
-  }, [campaign]);
 
   const cta = safeUrl(campaign.ctaUrl);
   const media = safeUrl(campaign.mediaUrl);
-  if (!eligible || dismissed) return null;
+  if (dismissed) return null;
 
   const { presentation } = campaign;
   const typographyClass = presentation.typography === "system" ? "font-sans" : "";
@@ -234,7 +226,13 @@ export default function CampaignRenderer() {
     fetch("/api/campaigns/active", { cache: "no-store", signal: controller.signal })
       .then((response) => response.ok ? response.json() as Promise<Payload> : null)
       .then((payload) => {
-        if (payload && Array.isArray(payload.campaigns)) setCampaigns(payload.campaigns);
+        if (payload && Array.isArray(payload.campaigns)) {
+          setCampaigns(payload.campaigns.filter((campaign) => {
+            const allowed = !isDismissed(campaign) && !wasSeen(campaign);
+            if (allowed) markSeen(campaign);
+            return allowed;
+          }));
+        }
       })
       .catch(() => {
         // Campaigns are an enhancement; the website remains fully usable offline.
