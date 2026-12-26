@@ -4,6 +4,7 @@ import Link from "next/link";
 import MarketingShell from "@/components/MarketingShell";
 import DirectoryMarquee from "@/components/DirectoryMarquee";
 import { caseStudies } from "@/lib/case-studies";
+import { CampaignSlot } from "@/components/campaigns/CampaignRenderer";
 
 export const metadata: Metadata = {
   title: "Selected Work | Hempon Group",
@@ -38,6 +39,8 @@ export default function CaseStudiesPage() {
           items={projectMarqueeItems}
           variant="projects"
         />
+
+        <CampaignSlot placement="inline" />
 
         <div className="case-study-index-grid">
           {caseStudies.map((item) => {

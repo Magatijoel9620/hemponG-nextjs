@@ -14,6 +14,7 @@ import BackToTop from "@/components/BackToTop";
 import MarketingPageAnalytics from "@/components/MarketingPageAnalytics";
 import HomeCapabilityMarquee from "@/components/HomeCapabilityMarquee";
 import { StickyScrollStack, type ScrollStackItem } from "@/components/custom/blocks/motion/StickyScrollStackBlock";
+import { CampaignSlot } from "@/components/campaigns/CampaignRenderer";
 
 const services = [
   [
@@ -2479,7 +2480,9 @@ export default function Home() {
         style={{ scaleX: pageProgress }}
       />
       <Nav />
+      <CampaignSlot placement="below_navigation" />
       <Hero />
+      <CampaignSlot placement="homepage_hero" />
       <Reveal>
         <Services />
       </Reveal>
@@ -2491,6 +2494,7 @@ export default function Home() {
       <Reveal>
         <Insights />
       </Reveal>
+      <CampaignSlot placement="inline" />
       <Reveal>
         <Process />
       </Reveal>

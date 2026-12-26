@@ -4,6 +4,7 @@ import Link from "next/link";
 import MarketingShell from "@/components/MarketingShell";
 import InsightsReveal from "@/components/InsightsReveal";
 import { insights, type Insight } from "@/lib/insights";
+import { CampaignSlot } from "@/components/campaigns/CampaignRenderer";
 
 export const metadata: Metadata = {
   title: "Insights | Hempon Group",
@@ -120,6 +121,8 @@ export default function InsightsPage() {
             </div>
           </article>
         </InsightsReveal>
+
+        <CampaignSlot placement="inline" />
 
         <div className="insights-list-heading">
           <div>

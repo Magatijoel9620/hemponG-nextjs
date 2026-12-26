@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MarketingShell from "@/components/MarketingShell";
 import ProductsBentoGrid from "@/components/products/ProductsBentoGrid";
+import { CampaignSlot } from "@/components/campaigns/CampaignRenderer";
 
 export const metadata: Metadata = {
   title: "Digital Products | Hempon Group",
@@ -31,6 +32,7 @@ export default function ProductsPage() {
           </div>
         </div>
 
+        <CampaignSlot placement="inline" />
         <ProductsBentoGrid />
 
         <div className="products-next-step">

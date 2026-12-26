@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
 import MarketingPageAnalytics from "@/components/MarketingPageAnalytics";
+import { CampaignSlot } from "@/components/campaigns/CampaignRenderer";
 
 const serviceLinks = [
   ["Websites", "/services/websites"],
@@ -119,7 +120,7 @@ export default function MarketingShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="inner-page-grid pt-24 sm:pt-28">{children}</main>
+      <main className="inner-page-grid pt-24 sm:pt-28"><CampaignSlot placement="below_navigation" />{children}</main>
       <footer className="inner-page-footer site-footer-frame mt-24 overflow-hidden bg-[#080b0f] py-10 sm:mt-32">
         <div className="section-shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="text-sm font-bold tracking-[.12em]">HEMPON GROUP</p><p className="mt-2 text-sm leading-6 text-white/72">Digital products, websites and business systems.</p></div>

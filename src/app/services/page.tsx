@@ -6,6 +6,7 @@ import MarketingShell from "@/components/MarketingShell";
 import ProjectEnquiryCTA from "@/components/ProjectEnquiryCTA";
 import Reveal from "@/components/Reveal";
 import { services } from "@/lib/services";
+import { CampaignSlot } from "@/components/campaigns/CampaignRenderer";
 
 export const metadata: Metadata = {
   title: "Website, Software & Digital Services in Kenya",
@@ -30,6 +31,8 @@ export default function ServicesPage() {
             needs to do.
           </p>
         </header>
+
+        <CampaignSlot placement="inline" />
 
         <div className="services-directory-grid" aria-label="Hempon services">
           {services.map((service, index) => (
