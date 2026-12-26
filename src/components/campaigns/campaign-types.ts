@@ -76,7 +76,7 @@ export type Campaign = {
   startsAt?: string | null;
   endsAt?: string | null;
 };
-export type CampaignPayload = { property?: string; campaigns?: Campaign[]; unavailable?: boolean };
+export type CampaignPayload = { property?: string; campaigns?: Campaign[]; unavailable?: boolean; retryable?: boolean };
 
 export const rendererCapabilities = {
   formats: [...legacyFormats, ...Object.keys(catalogue) as CatalogueFormat[]],
@@ -117,6 +117,15 @@ export function supportsCampaign(campaign: Campaign) {
 }
 export function isGlobalPlacement(placement: Placement) {
   return ["top", "bottom", "center", "floating_corner", "sticky_bottom", "slide_in_edge", "centered_overlay", "fullscreen_overlay"].includes(placement);
+}
+export function isResponsiveEligible(campaign: Campaign, isMobile: boolean) {
+  if (isMobile && campaign.presentation.mobileLayout === "hidden") return false;
+  if (campaign.presentation.responsiveMode !== "hide_unsupported" || !campaign.presentation.catalogueFormatId) return true;
+  const devices: readonly string[] = catalogue[campaign.presentation.catalogueFormatId].devices;
+  return isMobile ? devices.includes("mobile") : devices.some((device) => device !== "mobile");
+}
+export function isRetryableCampaignStatus(status: number) {
+  return status === 408 || status === 425 || status === 429 || status >= 500;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === "object" && !Array.isArray(value)); }

@@ -7,6 +7,7 @@ import CursorGlow from "@/components/CursorGlow";
 import WelcomeBanner from "@/components/WelcomeBanner";
 import CampaignRenderer from "@/components/campaigns/CampaignRenderer";
 import { CampaignProvider } from "@/components/campaigns/CampaignProvider";
+import { WelcomeLifecycleProvider } from "@/components/campaigns/WelcomeLifecycle";
 import { MotionConfig } from "motion/react";
 
 const siteUrl = "https://www.hempongroup.co.ke";
@@ -201,11 +202,13 @@ export default function RootLayout({
         />
         <SmoothScroll />
         <CursorGlow />
-        <CampaignProvider>
-          <WelcomeBanner />
-          {children}
-          <CampaignRenderer />
-        </CampaignProvider>
+        <WelcomeLifecycleProvider>
+          <CampaignProvider>
+            <WelcomeBanner />
+            {children}
+            <CampaignRenderer />
+          </CampaignProvider>
+        </WelcomeLifecycleProvider>
         </MotionConfig>
       </body>
     </html>

@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useWelcomeLifecycle } from "@/components/campaigns/WelcomeLifecycle";
 
 const STORAGE_KEY = "hempon:first-visit-welcome-dismissed:v2";
 
@@ -58,6 +59,7 @@ const destinations = [
 
 export default function WelcomeBanner() {
   const [visible, setVisible] = useState(false);
+  const { markVisible, markClosing, markComplete } = useWelcomeLifecycle();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
@@ -68,15 +70,19 @@ export default function WelcomeBanner() {
         window.localStorage.getItem(STORAGE_KEY) === "yes" ||
         window.sessionStorage.getItem(STORAGE_KEY) === "yes"
       ) {
+        markComplete();
         return;
       }
     } catch {
       // The welcome experience remains available when storage is restricted.
     }
 
-    const timeout = window.setTimeout(() => setVisible(true), 450);
+    const timeout = window.setTimeout(() => {
+      markVisible();
+      setVisible(true);
+    }, 450);
     return () => window.clearTimeout(timeout);
-  }, []);
+  }, [markComplete, markVisible]);
 
   const dismiss = useCallback(() => {
     try {
@@ -86,8 +92,9 @@ export default function WelcomeBanner() {
       // Dismissal still applies to the current render.
     }
 
+    markClosing();
     setVisible(false);
-  }, []);
+  }, [markClosing]);
 
   useEffect(() => {
     if (!visible) return;
@@ -157,8 +164,9 @@ export default function WelcomeBanner() {
       body.style.overscrollBehavior = previousBodyOverscroll;
       document.removeEventListener("keydown", onKeyDown);
       previouslyFocusedRef.current?.focus?.();
+      markComplete();
     };
-  }, [visible, dismiss]);
+  }, [visible, dismiss, markComplete]);
 
   if (!visible) return null;
 

@@ -1,8 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { catalogue, isCatalogueCampaign, isGlobalPlacement, resolvedPlacement, supportsCampaign, type Campaign, type Placement } from "./campaign-types";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { catalogue, isCatalogueCampaign, isGlobalPlacement, isResponsiveEligible, resolvedPlacement, supportsCampaign, type Campaign, type Placement } from "./campaign-types";
 import { useCampaignState } from "./CampaignProvider";
+import { useWelcomeLifecycle } from "./WelcomeLifecycle";
+
+const mobileQuery = "(max-width: 639px)";
+function subscribeToViewport(onChange: () => void) {
+  const query = window.matchMedia(mobileQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function getMobileSnapshot() { return window.matchMedia(mobileQuery).matches; }
+function getMobileServerSnapshot(): boolean | null { return null; }
+function useMobileViewport() {
+  return useSyncExternalStore(subscribeToViewport, getMobileSnapshot, getMobileServerSnapshot);
+}
 
 function safeUrl(value: string | null | undefined) {
   if (!value) return null;
@@ -58,7 +71,7 @@ function CampaignCreative({ campaign, onDismiss, className = "", closeCampaign }
 }
 
 function AnnouncementRenderer({ campaign, dismiss }: { campaign: Campaign; dismiss: () => void }) {
-  const bottom = campaign.presentation.placement === "bottom";
+  const bottom = resolvedPlacement(campaign) === "bottom";
   return <aside className={`pointer-events-none fixed inset-x-0 z-[115] px-3 sm:px-5 ${bottom ? "bottom-[max(.75rem,env(safe-area-inset-bottom))]" : "top-20 sm:top-24"}`} aria-label="Campaign announcement"><div className="pointer-events-auto mx-auto max-w-5xl"><CampaignCreative campaign={campaign} onDismiss={dismiss} className="rounded-xl py-3 sm:py-3" /></div></aside>;
 }
 
@@ -104,8 +117,7 @@ function SlideInRenderer({ campaign, dismiss }: { campaign: Campaign; dismiss: (
   const inPlaceState = !entered || closing ? (preset === "fade" ? "opacity-0" : "scale-95 opacity-0") : (preset === "fade" ? "opacity-100" : "scale-100 opacity-100");
   const panelState = !animate ? "" : preset === "fade" || preset === "scale" ? inPlaceState : bottomSheet ? entered && !closing ? "translate-x-0 max-sm:translate-y-0" : "translate-x-full max-sm:translate-y-full" : entered && !closing ? "translate-x-0" : "translate-x-full";
   const transition = !animate ? "transition-none" : preset === "fade" ? "transition-opacity duration-300 motion-reduce:transition-none" : "transition-transform duration-300 motion-reduce:transition-none";
-  return <aside ref={panel} tabIndex={-1} aria-label="Promotional panel" className={`fixed inset-y-0 right-0 z-[125] flex w-[min(26rem,100vw)] items-center bg-[#080b10]/80 p-3 backdrop-blur-sm ${transition} ${bottomSheet ? "max-sm:inset-x-0 max-sm:inset-y-auto max-sm:bottom-0 max-sm:right-auto max-sm:w-full" : ""} ${panelState} ${campaign.presentation.mobileLayout === "hidden" ? "max-sm:hidden" : ""}`}><div className="w-full"><CampaignCreative campaign={campaign} onDismiss={dismiss} closeCampaign={close} />
-    {!campaign.presentation.dismissible && <button onClick={close} type="button" aria-label="Close promotional panel" className="mt-3 min-h-10 rounded-full border border-white/20 px-4 text-sm text-white">Close</button>}</div></aside>;
+  return <aside ref={panel} tabIndex={-1} aria-label="Promotional panel" className={`fixed inset-y-0 right-0 z-[125] flex w-[min(26rem,100vw)] items-center bg-[#080b10]/80 p-3 backdrop-blur-sm ${transition} ${bottomSheet ? "max-sm:inset-x-0 max-sm:inset-y-auto max-sm:bottom-0 max-sm:right-auto max-sm:w-full" : ""} ${panelState} ${campaign.presentation.mobileLayout === "hidden" ? "max-sm:hidden" : ""}`}><div className="w-full"><CampaignCreative campaign={campaign} onDismiss={dismiss} closeCampaign={close} /></div></aside>;
 }
 
 function ModalRenderer({ campaign, dismiss }: { campaign: Campaign; dismiss: () => void }) {
@@ -153,34 +165,23 @@ function SidebarRenderer({ campaign, dismiss }: { campaign: Campaign; dismiss: (
 }
 
 function CampaignView({ campaign }: { campaign: Campaign }) {
-  const { claim, release, dismiss } = useCampaignState();
+  const { claim, release, dismiss, isClaimedBy, subscribeClaim } = useCampaignState();
+  const { status: welcomeStatus } = useWelcomeLifecycle();
   const [ownerToken] = useState(() => Symbol(campaign.id));
-  const [claimed, setClaimed] = useState(false);
+  const subscribe = useCallback((listener: () => void) => subscribeClaim(campaign.id, listener), [campaign.id, subscribeClaim]);
+  const getClaimed = useCallback(() => isClaimedBy(campaign.id, ownerToken), [campaign.id, isClaimedBy, ownerToken]);
+  const claimed = useSyncExternalStore(subscribe, getClaimed, () => false);
   const dismissCampaign = useCallback(() => dismiss(campaign), [campaign, dismiss]);
+  const isModal = isCatalogueCampaign(campaign) && ["centered_overlay", "fullscreen_overlay"].includes(resolvedPlacement(campaign));
+  const welcomeReady = !isModal || welcomeStatus === "complete";
+  const isMobile = useMobileViewport();
+  const responsiveEligible = isMobile !== null && isResponsiveEligible(campaign, isMobile);
   useEffect(() => {
-    let observer: MutationObserver | undefined;
-    let retryTimer: ReturnType<typeof setTimeout> | undefined;
-    let accepted = false;
-    const modal = isCatalogueCampaign(campaign) && ["centered_overlay", "fullscreen_overlay"].includes(resolvedPlacement(campaign));
-    const attempt = () => {
-      if (modal && document.getElementById("hempon-welcome-dialog")) return;
-      accepted = claim(campaign, ownerToken);
-      setClaimed(accepted);
-      observer?.disconnect();
-    };
-    attempt();
-    if (modal && !accepted) {
-      observer = new MutationObserver(() => {
-        if (!document.getElementById("hempon-welcome-dialog")) {
-          observer?.disconnect();
-          retryTimer = setTimeout(attempt, 80);
-        }
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
-    return () => { observer?.disconnect(); if (retryTimer) clearTimeout(retryTimer); if (accepted) release(campaign.id, ownerToken); };
-  }, [campaign, claim, release, ownerToken]);
-  if (!claimed) return null;
+    if (!welcomeReady || !responsiveEligible) return;
+    const accepted = claim(campaign, ownerToken);
+    return () => { if (accepted) release(campaign.id, ownerToken); };
+  }, [campaign, claim, release, ownerToken, welcomeReady, responsiveEligible]);
+  if (!claimed || !responsiveEligible) return null;
   const placement = resolvedPlacement(campaign);
   const catalogueCampaign = isCatalogueCampaign(campaign);
   if (catalogueCampaign && (placement === "centered_overlay" || placement === "fullscreen_overlay")) return <ModalRenderer campaign={campaign} dismiss={dismissCampaign} />;

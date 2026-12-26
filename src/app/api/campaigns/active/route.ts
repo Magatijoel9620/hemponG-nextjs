@@ -8,9 +8,9 @@ const CAMPAIGN_API_BASE_URL = process.env.CAMPAIGN_API_BASE_URL;
 const HEMPON_CAMPAIGN_API_KEY = process.env.HEMPON_CAMPAIGN_API_KEY;
 const PROPERTY_SLUG = process.env.CAMPAIGN_PROPERTY_SLUG ?? "hempon-group";
 
-function unavailable() {
+function unavailable(retryable = false) {
   return NextResponse.json(
-    { property: PROPERTY_SLUG, campaigns: [], unavailable: true },
+    { property: PROPERTY_SLUG, campaigns: [], unavailable: true, retryable },
     { status: 200, headers: { "Cache-Control": "no-store" } },
   );
 }
@@ -42,9 +42,17 @@ export async function GET() {
       signal: AbortSignal.timeout(4500),
     });
 
-    if (!upstream.ok) return unavailable();
+    if (!upstream.ok) {
+      const status = upstream.status;
+      return unavailable(status === 408 || status === 425 || status === 429 || status >= 500);
+    }
 
-    const payload: unknown = await upstream.json();
+    let payload: unknown;
+    try {
+      payload = await upstream.json();
+    } catch {
+      return unavailable();
+    }
     if (
       !payload ||
       typeof payload !== "object" ||
@@ -62,6 +70,6 @@ export async function GET() {
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   } catch {
-    return unavailable();
+    return unavailable(true);
   }
 }
